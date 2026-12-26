@@ -16,8 +16,13 @@ case "rclick": ev(.mouseMoved, p); ev(.rightMouseDown, p, .right); ev(.rightMous
 case "drag":
   let q = CGPoint(x: n(4), y: n(5)), f: CGEventFlags = a.count > 6 ? .maskAlternate : []
   if a.count > 6 { CGEvent(keyboardEventSource: src, virtualKey: 58, keyDown: true)!.post(tap: .cghidEventTap) }
-  ev(.mouseMoved, p); ev(.leftMouseDown, p); usleep(400000)
-  for i in 1...30 { let t = CGFloat(i) / 30; ev(.leftMouseDragged, CGPoint(x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t), .left, f) }
+  ev(.mouseMoved, p); ev(.leftMouseDown, p); usleep(700000)
+  var last = p
+  for i in 1...45 { // 帶上位移量，Finder 才認得是拖曳
+    let t = CGFloat(i) / 45, c = CGPoint(x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t)
+    let e = CGEvent(mouseEventSource: src, mouseType: .leftMouseDragged, mouseCursorPosition: c, mouseButton: .left)!
+    e.flags = f; e.setIntegerValueField(.mouseEventDeltaX, value: Int64(c.x - last.x)); e.setIntegerValueField(.mouseEventDeltaY, value: Int64(c.y - last.y)); e.setDoubleValueField(.mouseEventPressure, value: 1); e.post(tap: .cghidEventTap); usleep(25000); last = c
+  }
   usleep(900000); ev(.leftMouseUp, q, .left, f); usleep(300000)
   if a.count > 6 { CGEvent(keyboardEventSource: src, virtualKey: 58, keyDown: false)!.post(tap: .cghidEventTap) }
 default: break

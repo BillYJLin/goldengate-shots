@@ -1,12 +1,15 @@
 . .\win\lib.ps1
 Start-Transcript wout\log.txt | Out-Null
-Get-ComputerInfo OsName,OsVersion,OsBuildNumber,OsDisplayVersion,OsArchitecture | fl | Out-String
-whoami; "session $((Get-Process -Id $PID).SessionId)"; query user
-$m=New-Object U+DEVMODE; $m.dmSize=[Runtime.InteropServices.Marshal]::SizeOf($m); $i=0; $seen=@{}; while([U]::EnumDisplaySettings($null,$i,[ref]$m)){ $seen["$($m.w)x$($m.h)"]=1; $i++ }; ($seen.Keys | sort) -join ' '
-"dpi $([U]::Dpi(-99))"
-[U]::Wins()
-Shot w0
-Start-Process explorer 'C:\'; Start-Sleep 6; [U]::Wins(); Shot w1
-Start-Process regedit; Start-Sleep 4; Shot w2
-Get-WinUserLanguageList | select LanguageTag; Get-InstalledLanguage
+"culture $((Get-UICulture).Name) dpi $([U]::Dpi(-99))"; $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; "$b"
+[U]::Wins(); Shot desk
+$P='C:\Users\you\source\repos\shop-api'
+Start-Process explorer $P; Start-Sleep 5; [U]::Wins(); Shot explorer
+Start-Process taskmgr; Start-Sleep 6; [U]::Wins(); Shot taskmgr
+Start-Process regedit; Start-Sleep 4; Shot regedit
+Start-Process services.msc; Start-Sleep 6; Shot services
+Start-Process eventvwr.msc; Start-Sleep 10; Shot eventvwr
+Start-Process control 'folders'; Start-Sleep 4; Shot folderopts
+Start-Process rundll32 'sysdm.cpl,EditEnvironmentVariables'; Start-Sleep 4; Shot envvars
+Start-Process ms-settings:appsfeatures; Start-Sleep 8; Shot apps
+[U]::Wins(); Get-Command wt,code -ea 0 | select Name,Source
 Stop-Transcript | Out-Null
