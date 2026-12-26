@@ -20,7 +20,7 @@ paste_() { ui click 384 255; sleep .5; typ c "command down"; sleep .8; ui click 
 wait $BG; tail -1 /tmp/cc.txt
 
 step merge
-where_old() { echo "  舊內容在哪：$(grep -rl 'B1 舊' ~/Desktop ~/.Trash /private/var/folders 2>/dev/null | head -3 | tr '\n' ' ')（空白＝哪裡都沒有）"; }
+where_old() { echo "  舊的 1.txt 在哪：$(find ~/Desktop ~/.Trash /private/var/folders -type f -name 1.txt 2>/dev/null | tr '\n' ' ')（空白＝哪裡都沒有）"; }
 drag_() { cc dd:384,255 dm:420,270 dm:600,300 dm:900,330 dm:1100,340 w:900 du:1100,340; sleep 3 }
 echo "【2】直接拖＝搬移，按取代，再 ⌘Z"; fill "3 4" "1 2"; drag_; dlg; press 取代; sleep 2; state; where_old; typ z "command down"; sleep 3; dlg; state; where_old; key 53
 echo "【6】⌘C ⌘V，按取代，再 ⌘Z"; fill "3 4" "1 2"; paste_ "command down"; press 取代; sleep 2; state; where_old; typ z "command down"; sleep 3; dlg; state; where_old; key 53
@@ -37,3 +37,9 @@ B=~/Applications/記帳小幫手.app; mkdir -p $B/Contents/MacOS; swiftc /tmp/t.
 step gatekeeper; G=~/Downloads/小工具.app; mkdir -p $G/Contents/MacOS; printf '#!/bin/sh\nsleep 60\n' > $G/Contents/MacOS/tool; chmod +x $G/Contents/MacOS/tool; pl tool 小工具 > $G/Contents/Info.plist
 xattr -w com.apple.quarantine "0081;$(printf %x $(date +%s));Safari;$(uuidgen)" $G; (open $G &) ; sleep 7; r gate-1 300 150 840 560; q=(${(s:,:)$(/tmp/win | awk -F'\t' '$2=="CoreServicesUIAgent"{print $4; exit}')}); echo $q; ui click $((q[1]+q[3]/2)) $((q[2]+q[4]*89/100)); sleep 2; /tmp/win | grep CoreServ
 pane "settings.PrivacySecurity.extension" 5; setwin; ui scroll 860 500 -80 60; sleep 1.5; r gate-2 200 40 1040 780; osascript -e 'quit app "System Settings"'
+
+step extra; se 'tell appearance preferences to set dark mode to false'; pkill UserNotificationCenter; closeall; fgo /Applications "260,120,1160,600" "list view"; w applications Finder
+closeall; printf 'export PATH="$HOME/bin:$PATH"\nexport ASPNETCORE_ENVIRONMENT=Development\n' > ~/.zprofile; pkill Terminal; sleep 2; open -a Terminal $P; sleep 4; se 'tell process "Terminal" to set position of window 1 to {300,120}'; se 'tell process "Terminal" to set size of window 1 to {760,440}'
+typ clear; key 36; typ "cat ~/.zprofile"; key 36; sleep 1; typ "echo \$PATH | tr : '\\\\n' | head -4"; key 36; sleep 1; typ "echo \$ASPNETCORE_ENVIRONMENT"; key 36; sleep 1; w env 終端機
+typ clear; key 36; typ "defaults read com.apple.finder | head -12"; key 36; sleep 1; typ "defaults read com.apple.finder ShowPathbar"; key 36; sleep 1; w defaults 終端機
+typ clear; key 36; typ "launchctl print gui/501/com.apple.Finder | head -9"; key 36; sleep 1; typ "launchctl list | head -6"; key 36; sleep 2; w launchctl 終端機
