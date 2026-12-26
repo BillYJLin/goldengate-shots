@@ -13,7 +13,7 @@ t 'launchctl print gui'         'launchctl print gui/$(id -u)'
 t 'launchctl print system'      'launchctl print system'
 t 'launchctl bootstrap 語法'    'launchctl help 2>&1 | grep -q bootstrap'
 t 'tccutil list（受管理裝置）'  'tccutil list'
-t 'log show --last 1m'          'log show --last 1m --style compact'
+t 'log show --last 1m'          '/usr/bin/log show --last 1m --style compact'
 t 'scutil --dns'                'scutil --dns | grep -q nameserver'
 t 'networksetup'                'networksetup -listallnetworkservices'
 t 'system_profiler'             'system_profiler SPHardwareDataType'
@@ -49,4 +49,3 @@ echo "開機磁碟格式：$(diskutil info / 2>/dev/null | sed -n 's/.*File Syst
 echo "5000 埠：$(lsof -nP -iTCP:5000 -sTCP:LISTEN 2>/dev/null | awk 'NR==2{print $1}')"
 echo "FXDefaultSearchScope=$(defaults read com.apple.finder FXDefaultSearchScope 2>/dev/null) FXPreferredViewStyle=$(defaults read com.apple.finder FXPreferredViewStyle 2>/dev/null)"
 echo "ShowPathbar=$(defaults read com.apple.finder ShowPathbar 2>/dev/null) AppleShowAllExtensions=$(defaults read -g AppleShowAllExtensions 2>/dev/null)"
-# rerun
