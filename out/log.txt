@@ -1,0 +1,51 @@
+Changing shell for runner.
+tools/shots.sh:17: command not found: staswiftc
+🍺  /opt/homebrew/Cellar/cliclick/5.1: 6 files, 163.1KB
+
+=== pagekeys
+fn↓ 之後打字在：1:QL1
+⌥fn↓ 之後打字在：1:QL1
+⌥↓：1:L1Q
+fn→ (End)：1:QL1
+⌘↓：301:Q
+
+=== pasteplain
+Unicode text, 674, string, 337, styled Clipboard text, 22, «class utf8», 337, «class ut16», 676, styled Clipboard text, 22
+⌥⇧⌘V：{tf1nsinsicpg1252
+=== tiling
+list view
+原本 260, 120, 1160, 600
+⌃fn← 260, 120, 1160, 600
+⌃fn→ 260, 120, 1160, 600
+⌃fn↑ 260, 120, 1160, 600
+⌃fnF 260, 120, 1160, 600
+⌃fnC 260, 120, 1160, 600
+⌃fnR 260, 120, 1160, 600
+
+=== sameapp
+Finder window id 173
+最前面 桌面
+⌘` 之後 桌面
+
+=== misc
+⇧⌘. AppleShowAllFiles=Error: Could not find key 'AppleShowAllFiles' in domain 'com.apple.finder'.
+⌥⌘P ShowPathbar=0
+再按 ShowPathbar=1
+⇧⌘G 之後 src
+⌘↑ 之後 shop-api
+⌘[ 之後 src
+未命名檔案夾
+OrderService.cs
+
+=== rename
+document file README.md of folder shop-api of folder Developer of folder runner of folder Users of startup disk
+appsettings.json
+docs
+NEW.md
+scripts
+src
+tests
+
+=== word
+行尾 ⌥←：alpha beta Qgamma
+⌘⌫：gamma
