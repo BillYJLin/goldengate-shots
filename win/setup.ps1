@@ -12,7 +12,7 @@ Copy-Item assets\wall.jpg C:\wall.jpg; [void][U]::SystemParametersInfo(20,0,'C:\
 $k='HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
 Set-ItemProperty $k LaunchTo 1; Set-ItemProperty $k HideFileExt 1; Set-ItemProperty $k Hidden 2; Set-ItemProperty $k ShowTaskViewButton 0 -ea 0
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' SearchboxTaskbarMode 1 -Type DWord -ea 0
-Set-TimeZone 'Taipei Standard Time'; Set-Culture zh-TW
+Set-TimeZone 'Taipei Standard Time'; Set-Culture zh-TW; Set-WinUserLanguageList en-US,zh-TW -Force -ea 0; Get-ScheduledTask -ea 0 | ?{ ($_.Actions.Execute -join ' ') -match 'wsl' } | %{ "wsl task $($_.TaskName)"; Disable-ScheduledTask $_ | Out-Null }; Get-CimInstance Win32_Process -Filter "Name='wsl.exe'" | %{ $_.CommandLine; (Get-Process -Id $_.ParentProcessId -ea 0).ProcessName }
 $P='C:\Users\you\source\repos\shop-api'; 'src','tests','docs','scripts' | %{ New-Item -ItemType Directory -Force "$P\$_" | Out-Null }
 '{ "Logging": {} }' | Set-Content "$P\appsettings.json"; '# shop-api' | Set-Content "$P\README.md"; 'DB_HOST=localhost' | Set-Content "$P\.env"; 'bin/' | Set-Content "$P\.gitignore"
 (Get-Item "$P\.env").Attributes='Hidden'; (Get-Item "$P\.gitignore").Attributes='Hidden'
@@ -20,5 +20,5 @@ Set-Content "$P\src\OrderService.cs" 'public class OrderService { }'; fsutil fil
 foreach($d in 'A','B'){ New-Item -ItemType Directory -Force "C:\Users\you\Desktop\$d\Photos" | Out-Null }
 foreach($n in 2,3){ Copy-Item assets\wall.jpg "C:\Users\you\Desktop\A\Photos\$n.jpg" }; foreach($n in 1,2){ Copy-Item assets\wall.jpg "C:\Users\you\Desktop\B\Photos\$n.jpg" }
 Remove-Item "$env:PUBLIC\Desktop\*","$env:USERPROFILE\Desktop\*" -Force -Recurse -ea 0
-Stop-Process -Name explorer -Force; Start-Sleep 6; if(!(Get-Process explorer -ea 0)){ Start-Process explorer }; Start-Sleep 8; Tidy; [U]::Wins(); (Get-Process | select -Expand ProcessName -Unique) -join ' '; Get-AppxPackage *Terminal*,*Notepad*,*ScreenSketch* -ea 0 | select Name,Version | ft | Out-String; Shot setup
+Stop-Process -Name explorer -Force; Start-Sleep 6; if(!(Get-Process explorer -ea 0)){ Start-Process explorer }; Start-Sleep 8; Tidy; [U]::Wins(); (Get-Process | select -Expand ProcessName -Unique) -join ' '; Shot setup
 Stop-Transcript | Out-Null

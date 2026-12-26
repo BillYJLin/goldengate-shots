@@ -52,5 +52,6 @@ function Send($s){ [System.Windows.Forms.SendKeys]::SendWait($s); Start-Sleep -M
 
 function CloseWin($t){ foreach($l in [U]::Wins()){ $p=$l.Split('|'); if($p[1] -match $t){ [void][U]::PostMessage([IntPtr][long]$p[0],16,[IntPtr]::Zero,[IntPtr]::Zero) } }; Start-Sleep -Milliseconds 700 }
 function Tidy(){ foreach($l in [U]::Wins()){ $p=$l.Split('|'); if($p[2] -match 'OOBE' -or $p[1] -match 'wsl.exe|hosted-compute|Microsoft account'){ "hide $($p[1]) [$((Get-Process -Id ([U]::Pid([long]$p[0])) -ea 0).ProcessName)]"; [void][U]::ShowWindow([IntPtr][long]$p[0],0) } } }
-function Step($n,[scriptblock]$b){ "`n=== $n"; try{ & $b }catch{ "ERR $_" } }
+function NoWsl(){ Stop-Process -Name wsl -Force -ea 0; foreach($l in [U]::Wins()){ $p=$l.Split('|'); if($p[1] -match 'wsl.exe'){ [void][U]::PostMessage([IntPtr][long]$p[0],16,[IntPtr]::Zero,[IntPtr]::Zero) } } }
+function Step($n,[scriptblock]$b){ "`n=== $n"; NoWsl; try{ & $b }catch{ "ERR $_" } }
 function WaitWin($t,$s=30){ for($i=0;$i -lt $s*2;$i++){ if(Find-Win $t){ Start-Sleep 1; return }; Start-Sleep -Milliseconds 500 }; "timeout $t" }
