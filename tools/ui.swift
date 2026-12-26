@@ -13,6 +13,8 @@ case "move": ev(.mouseMoved, p)
 case "click": ev(.mouseMoved, p); ev(.leftMouseDown, p); ev(.leftMouseUp, p)
 case "dbl": ev(.mouseMoved, p); ev(.leftMouseDown, p); ev(.leftMouseUp, p); ev(.leftMouseDown, p, .left, [], 2); ev(.leftMouseUp, p, .left, [], 2)
 case "rclick": ev(.mouseMoved, p); ev(.rightMouseDown, p, .right); ev(.rightMouseUp, p, .right)
+case "scroll":
+  ev(.mouseMoved, p); for _ in 1...Int(n(5)) { CGEvent(scrollWheelEvent2Source: src, units: .pixel, wheelCount: 1, wheel1: Int32(n(4)), wheel2: 0, wheel3: 0)!.post(tap: .cghidEventTap); usleep(20000) }
 case "drag":
   let q = CGPoint(x: n(4), y: n(5)), f: CGEventFlags = a.count > 6 ? .maskAlternate : []
   if a.count > 6 { CGEvent(keyboardEventSource: src, virtualKey: 58, keyDown: true)!.post(tap: .cghidEventTap) }

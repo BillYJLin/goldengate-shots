@@ -18,4 +18,5 @@ printf '# shop-api\n\n訂單服務的範例專案。\n\n- `dotnet run` 啟動\n-
 printf 'namespace Shop;\n\npublic class OrderService\n{\n    public Task<Order> GetAsync(int id) => throw new NotImplementedException();\n}\n' > $P/src/OrderService.cs
 head -c 48000000 /dev/zero > $P/docs/demo.mov; head -c 2300000 /dev/zero > $P/docs/spec.pages; cp assets/wall.jpg $P/docs/cover.jpg
 mkdir -p ~/Desktop/A/照片 ~/Desktop/B/照片; for i in 3 4; do sips -z 400 600 assets/wall.jpg --out ~/Desktop/A/照片/$i.jpg >/dev/null; done; for i in 1 2; do sips -z 400 600 assets/wall.jpg --out ~/Desktop/B/照片/$i.jpg >/dev/null; done
-killall Finder Dock SystemUIServer ControlCenter Spotlight Siri cfprefsd 2>/dev/null; sleep 6
+swiftc tools/tis.swift -o /tmp/tis && /tmp/tis
+killall Finder Dock SystemUIServer ControlCenter Spotlight Siri CoreServicesUIAgent UserNotificationCenter cfprefsd 2>/dev/null; sleep 6
