@@ -3,8 +3,8 @@ Start-Transcript wout\log.txt | Out-Null
 $P='C:\Users\you\source\repos\shop-api'; $sh=New-Object -ComObject Shell.Application
 Tidy; NoWsl; Keys 27; [U]::Wins(); Shot desk
 Step explorer { Start-Process explorer $P; Start-Sleep 5; Place 'File Explorer' 150 90 1400 780; WinShot explorer 'File Explorer'
-  Click 1100 640 1; Start-Sleep 1; Shot ctx0; Click 1278 435; Start-Sleep 1; Shot ctx; Keys 27; Keys 27; Keys 27 }
-Step viewmenu { Click 623 255; Start-Sleep 1; Shot viewmenu0; Keys 38; Start-Sleep -Milliseconds 300; Keys 39; Start-Sleep 1; Shot viewmenu; Keys 27; Keys 27; Keys 27 }
+  NoWsl; Start-Sleep 1; Click 900 640 1; Start-Sleep 1; Click 1060 435; Start-Sleep 1; Shot ctx; Keys 27; Keys 27; Keys 27 }
+Step viewmenu { NoWsl; Click 975 256; Start-Sleep 1; Shot viewmenu0; Keys 38; Start-Sleep -Milliseconds 300; Keys 39; Start-Sleep 1; Shot viewmenu; Keys 27; Keys 27; Keys 27 }
 Step altenter { $sh.NameSpace($P).ParseName('appsettings.json').InvokeVerb('properties'); Start-Sleep 3; WinShot props 'Properties'; Shot props-full; CloseWin 'Properties' }
 Step snap { Place 'File Explorer' 150 90 1400 780; Keys 91,90; Start-Sleep 2; Shot snap; Keys 27; Keys 27 }
 Step folderopts { Start-Process control 'folders'; Start-Sleep 4; WinShot folderopts 'File Explorer Options|Folder Options'; Send '^{TAB}'; Start-Sleep 1; WinShot folderopts-view 'File Explorer Options|Folder Options'; CloseWin 'File Explorer Options|Folder Options' }
@@ -19,8 +19,8 @@ Step diskmgmt { Start-Process diskmgmt.msc; WaitWin 'Disk Management'; Start-Sle
 Step envvars { Start-Process rundll32 'sysdm.cpl,EditEnvironmentVariables'; Start-Sleep 4; NoWsl; Start-Sleep 1; WinShot envvars 'Environment Variables'; CloseWin 'Environment Variables' }
 foreach($s in @('apps','appsfeatures'),@('mouse','mousetouchpad'),@('display','display'),@('lang','regionlanguage'),@('privacy','privacy'),@('startup','startupapps'),@('storage','storagesense')){ Step "settings $($s[0])" { Start-Process "ms-settings:$($s[1])"; Start-Sleep 6; Place '^Settings' 150 60 1400 860; Start-Sleep 1; WinShot "set-$($s[0])" '^Settings' } }
 CloseWin '^Settings'
-Step terminal { Start-Process powershell -ArgumentList '-NoLogo','-NoProfile','-NoExit','-Command',"cd $P; `$host.UI.RawUI.WindowTitle='PowerShell'; cls"; Start-Sleep 7; [U]::Wins() | select -First 4; Tidy; Place 'PowerShell' 150 90 1400 780; Send 'Get-ChildItem -Force{ENTER}'; Send 'Get-Service | Select-Object -First 4{ENTER}'; Start-Sleep 3; Shot terminal; Send 'cls{ENTER}'; Send 'winget search jqlang --source winget{ENTER}'; Start-Sleep 12; Shot winget; NoWsl; CloseWin 'PowerShell' }
-Step notepad { Start-Process notepad; Start-Sleep 6; [U]::Wins() | select -First 4; Place 'Notepad' 150 90 1300 780; Send 'hello'; Send '^s'; Start-Sleep 4; NoWsl; Shot saveas; Keys 27; Start-Sleep 1; CloseWin 'Notepad'; Keys 78 }
+Step terminal { Start-Process powershell -ArgumentList '-NoLogo','-NoProfile','-NoExit','-Command',"cd $P; `$host.UI.RawUI.WindowTitle='PowerShell'; cls"; Start-Sleep 7; [U]::Wins() | select -First 4; Tidy; Place 'PowerShell' 150 90 1400 780; Send 'Get-ChildItem -Force{ENTER}'; Send 'Get-Service | Select-Object -First 4{ENTER}'; Start-Sleep 3; WinShot terminal 'PowerShell'; Send 'cls{ENTER}'; Send 'winget search jqlang --source winget{ENTER}'; for($i=0;$i -lt 8;$i++){ Start-Sleep 2; NoWsl }; Start-Sleep 1; WinShot winget 'PowerShell'; NoWsl; CloseWin 'PowerShell' }
+Step notepad { Start-Process notepad; WaitWin 'Notepad'; Start-Sleep 2; [U]::Wins() | select -First 4; Place 'Notepad' 150 90 1300 780; Send 'hello'; Send '^s'; Start-Sleep 4; NoWsl; Shot saveas; Keys 27; Start-Sleep 1; CloseWin 'Notepad'; Keys 78 }
 CloseWin 'Services'; CloseWin 'Event Viewer'
 Step alttab { Start-Process explorer $P; Start-Sleep 3; Start-Process regedit; Start-Sleep 3; Start-Process taskmgr; Start-Sleep 5; NoWsl; Start-Sleep 1; [U]::keybd_event(18,0,0,0); Start-Sleep -Milliseconds 200; [U]::keybd_event(9,0,0,0); [U]::keybd_event(9,0,2,0); Start-Sleep 2; Shot alttab; [U]::keybd_event(27,0,0,0); [U]::keybd_event(27,0,2,0); [U]::keybd_event(18,0,2,0); Start-Sleep 1 }
 Step taskview { Keys 91,9; Start-Sleep 3; Shot taskview; Keys 27; Start-Sleep 1 }
