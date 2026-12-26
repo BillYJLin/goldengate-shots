@@ -1,0 +1,52 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261225214517
+Username: runnervm6bgbx\runneradmin
+RunAs User: runnervm6bgbx\runneradmin
+Configuration Name: 
+Machine: runnervm6bgbx (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\dc378bf1-ed45-40d0-8c88-f5b1ab7e7689.ps1'
+Process ID: 7680
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+197280|C:\Windows\system32\wsl.exe|ConsoleWindowClass|38,52,979,512 [wsl]
+196642|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|ConsoleWindowClass|38,156,979,512 [hosted-compute-agent]
+66270|Microsoft account|Shell_OOBEProxy|0,0,1024,768 [explorer]
+131214|System Properties|#32770|318,319,406,185 [SystemPropertiesPerformance]
+131344|Program Manager|Progman|0,0,1024,768 [explorer]
+before:
+
+
+SysprepUserSid  : S-1-5-21-550492585-2127130952-1759354641-500
+SkipMachineOOBE : 1
+SkipUserOOBE    : 1
+PSPath          : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE
+PSParentPath    : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion
+PSChildName     : OOBE
+PSDrive         : HKLM
+PSProvider      : Microsoft.PowerShell.Core\Registry
+kill SystemPropertiesPerformance
+kill WWAHost
+mode 0
+dpi get 0 min 0 cur 0 max 3 set 0
+dpi get 0 min 0 cur 2 max 3
+WARNING: If the Windows Display Language has changed, it will take effect after the next sign-in.
+WARNING: If the Windows Display Language has changed, it will take effect after the next sign-in.
+
+hide C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent [hosted-compute-agent]
+262396|Windows Input Experience|Windows.UI.Core.CoreWindow|0,0,1920,1080
+131400|Windows Shell Experience Host|Windows.UI.Core.CoreWindow|0,0,1,1
+197332|Program Manager|Progman|0,0,1920,1080
+backgroundTaskHost BackgroundTransferHost conhost CrossDeviceResume csrss ctfmon DefenderAiPlatformHost DefenderSessionHelper dllhost dwm explorer fontdrvhost hosted-compute-agent Idle LsaIso lsass Memory Compression mobsync MpDefenderCoreService msedgewebview2 MsMpEng NisSrv powershell provjobd.exe821487852 Registry rundll32 Runner.Listener Runner.Worker RuntimeBroker SearchFilterHost SearchHost SearchIndexer SearchProtocolHost Secure System services ShellExperienceHost ShellHost sihost smartscreen smss spoolsv sqlwriter StartMenuExperienceHost svchost System taskhostw TextInputHost TiWorker TrustedInstaller userinit UserOOBEBroker vmcompute vmms WaAppAgent WaSecAgentProv WidgetBoard WindowsAzureGuestAgent wininit winlogon WmiPrvSE WUDFHost XtaCache
+shot setup 1920 x 1080
+**********************
+Windows PowerShell transcript end
+End time: 20261226134552
+**********************
