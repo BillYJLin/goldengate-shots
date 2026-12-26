@@ -49,3 +49,4 @@ echo "開機磁碟格式：$(diskutil info / 2>/dev/null | sed -n 's/.*File Syst
 echo "5000 埠：$(lsof -nP -iTCP:5000 -sTCP:LISTEN 2>/dev/null | awk 'NR==2{print $1}')"
 echo "FXDefaultSearchScope=$(defaults read com.apple.finder FXDefaultSearchScope 2>/dev/null) FXPreferredViewStyle=$(defaults read com.apple.finder FXPreferredViewStyle 2>/dev/null)"
 echo "ShowPathbar=$(defaults read com.apple.finder ShowPathbar 2>/dev/null) AppleShowAllExtensions=$(defaults read -g AppleShowAllExtensions 2>/dev/null)"
+# rerun
