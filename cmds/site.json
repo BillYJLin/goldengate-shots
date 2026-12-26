@@ -1,0 +1,387 @@
+{
+ "home-end#0": {
+  "lv": "D",
+  "cmd": "mkdir -p ~/Library/KeyBindings\ncat > ~/Library/KeyBindings/DefaultKeyBinding.dict <<'EOF'\n{\n  \"\\UF729\"  = \"moveToBeginningOfLine:\";\n  \"\\UF72B\"  = \"moveToEndOfLine:\";\n  \"$\\UF729\" = \"moveToBeginningOfLineAndModifySelection:\";\n  \"$\\UF72B\" = \"moveToEndOfLineAndModifySelection:\";\n}\nEOF",
+  "undo": "rm ~/Library/KeyBindings/DefaultKeyBinding.dict"
+ },
+ "screenshot#0": {
+  "lv": "D",
+  "cmd": "mkdir -p ~/Screenshots\ndefaults write com.apple.screencapture location ~/Screenshots",
+  "undo": "defaults delete com.apple.screencapture location"
+ },
+ "key-repeat#0": {
+  "lv": "D",
+  "cmd": "defaults write -g ApplePressAndHoldEnabled -bool false",
+  "undo": "defaults delete -g ApplePressAndHoldEnabled"
+ },
+ "key-repeat#1": {
+  "lv": "D",
+  "cmd": "defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false",
+  "undo": "defaults delete com.microsoft.VSCode ApplePressAndHoldEnabled"
+ },
+ "winget#1": {
+  "lv": "D",
+  "cmd": "brew search ripgrep\nbrew install ripgrep\nbrew upgrade\nbrew list",
+  "undo": ""
+ },
+ "open-dot#0": {
+  "lv": "D",
+  "cmd": "open .",
+  "undo": ""
+ },
+ "open-dot#1": {
+  "lv": "D",
+  "cmd": "open -a TextEdit notes.txt",
+  "undo": ""
+ },
+ "clip#0": {
+  "lv": "D",
+  "cmd": "pbcopy < ~/.ssh/id_ecdsa.pub",
+  "undo": ""
+ },
+ "clip#1": {
+  "lv": "D",
+  "cmd": "pbpaste | jq .",
+  "undo": ""
+ },
+ "launchd-job#0": {
+  "lv": "P",
+  "cmd": "mkdir -p ~/Library/LaunchAgents\ncat > ~/Library/LaunchAgents/local.daily-report.plist <<EOF\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\"><dict>\n  <key>Label</key><string>local.daily-report</string>\n  <key>ProgramArguments</key><array>\n    <string>/bin/zsh</string><string>-lc</string>\n    <string>$HOME/bin/daily-report.sh</string>\n  </array>\n  <key>StartCalendarInterval</key><dict>\n    <key>Hour</key><integer>9</integer>\n    <key>Minute</key><integer>0</integer>\n  </dict>\n  <key>StandardOutPath</key><string>/tmp/daily-report.log</string>\n  <key>StandardErrorPath</key><string>/tmp/daily-report.err</string>\n</dict></plist>\nEOF",
+  "undo": ""
+ },
+ "launchd-job#1": {
+  "lv": "D",
+  "cmd": "plutil -lint ~/Library/LaunchAgents/local.daily-report.plist\nlaunchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.daily-report.plist\nlaunchctl kickstart -k gui/$(id -u)/local.daily-report",
+  "undo": "launchctl bootout gui/$(id -u)/local.daily-report && rm ~/Library/LaunchAgents/local.daily-report.plist"
+ },
+ "whatif#2": {
+  "lv": "D",
+  "cmd": "trash build-*",
+  "undo": ""
+ },
+ "dev-certs#0": {
+  "lv": "D",
+  "cmd": "dotnet dev-certs https --trust",
+  "undo": "dotnet dev-certs https --clean"
+ },
+ "ssh#2": {
+  "lv": "D",
+  "cmd": "ssh-add --apple-use-keychain ~/.ssh/id_ecdsa",
+  "undo": ""
+ },
+ "ssms#0": {
+  "lv": "D",
+  "cmd": "code --install-extension ms-mssql.mssql",
+  "undo": ""
+ },
+ "rosetta#0": {
+  "lv": "D",
+  "cmd": "softwareupdate --install-rosetta",
+  "undo": ""
+ },
+ "intel-apps#0": {
+  "lv": "D",
+  "cmd": "lipo -archs /opt/homebrew/bin/node",
+  "undo": ""
+ },
+ "ntfs#0": {
+  "lv": "D",
+  "cmd": "diskutil list external",
+  "undo": ""
+ },
+ "corp-ca#0": {
+  "lv": "D",
+  "cmd": "sudo security add-trusted-cert -d -r trustRoot \\\n  -k /Library/Keychains/System.keychain corp-root.cer",
+  "undo": "sudo security remove-trusted-cert -d corp-root.cer"
+ },
+ "clone-copy#0": {
+  "lv": "D",
+  "cmd": "cp -c big.vmdk big-backup.vmdk",
+  "undo": ""
+ },
+ "clone-copy#1": {
+  "lv": "D",
+  "cmd": "cp -Rc my-app my-app-test",
+  "undo": ""
+ },
+ "finder-views#0": {
+  "lv": "D",
+  "cmd": "defaults write com.apple.finder FXPreferredViewStyle -string Nlsv && killall Finder",
+  "undo": "defaults delete com.apple.finder FXPreferredViewStyle && killall Finder"
+ },
+ "finder-search#0": {
+  "lv": "D",
+  "cmd": "defaults write com.apple.finder FXDefaultSearchScope -string SCcf && killall Finder",
+  "undo": "defaults delete com.apple.finder FXDefaultSearchScope && killall Finder"
+ },
+ "finder-search#1": {
+  "lv": "D",
+  "cmd": "mdfind -onlyin ~/Developer -name appsettings",
+  "undo": ""
+ },
+ "new-file#0": {
+  "lv": "D",
+  "cmd": "touch notes.md && open notes.md",
+  "undo": ""
+ },
+ "new-file#1": {
+  "lv": "D",
+  "cmd": "pbpaste > notes.md",
+  "undo": ""
+ },
+ "term-here#0": {
+  "lv": "D",
+  "cmd": "open .",
+  "undo": ""
+ },
+ "term-here#1": {
+  "lv": "D",
+  "cmd": "open -R appsettings.json",
+  "undo": ""
+ },
+ "term-here#2": {
+  "lv": "D",
+  "cmd": "code .",
+  "undo": ""
+ },
+ "mac-litter#2": {
+  "lv": "D",
+  "cmd": "dot_clean -m /Volumes/USB",
+  "undo": ""
+ },
+ "mac-litter#3": {
+  "lv": "D",
+  "cmd": "tar --no-mac-metadata -czf out.tgz folder",
+  "undo": ""
+ },
+ "bundle#0": {
+  "lv": "D",
+  "cmd": "ls /Applications/Safari.app/Contents",
+  "undo": ""
+ },
+ "eject#1": {
+  "lv": "D",
+  "cmd": "diskutil eject /Volumes/USB",
+  "undo": ""
+ },
+ "file-lock#0": {
+  "lv": "D",
+  "cmd": "chflags uchg contract.pdf",
+  "undo": "chflags nouchg contract.pdf"
+ },
+ "quick-actions#0": {
+  "lv": "D",
+  "cmd": "for f in *.heic; do sips -s format jpeg \"$f\" --out \"${f%.*}.jpg\"; done",
+  "undo": ""
+ },
+ "disk-space#1": {
+  "lv": "D",
+  "cmd": "brew cleanup -n",
+  "undo": ""
+ },
+ "cred-manager#0": {
+  "lv": "D",
+  "cmd": "security find-internet-password -s github.com",
+  "undo": ""
+ },
+ "repair#0": {
+  "lv": "D",
+  "cmd": "diskutil verifyVolume /",
+  "undo": ""
+ },
+ "sysinternals#2": {
+  "lv": "D",
+  "cmd": "sudo fs_usage -w -f filesys node",
+  "undo": ""
+ },
+ "users#0": {
+  "lv": "D",
+  "cmd": "dscl . list /Users | grep -v '^_'",
+  "undo": ""
+ },
+ "proxy#1": {
+  "lv": "D",
+  "cmd": "scutil --proxy",
+  "undo": ""
+ },
+ "odbc#0": {
+  "lv": "D",
+  "cmd": "brew tap microsoft/mssql-release https://github.com/Microsoft/homebrew-mssql-release\nbrew update\nHOMEBREW_ACCEPT_EULA=Y brew install msodbcsql18 mssql-tools18",
+  "undo": "brew uninstall msodbcsql18 mssql-tools18"
+ },
+ "everything#0": {
+  "lv": "D",
+  "cmd": "mdfind -name appsettings.json",
+  "undo": ""
+ },
+ "winmerge#0": {
+  "lv": "D",
+  "cmd": "code --diff a.json b.json",
+  "undo": ""
+ },
+ "taskmgr#1": {
+  "lv": "D",
+  "cmd": "top -o cpu",
+  "undo": ""
+ },
+ "services#0": {
+  "lv": "D",
+  "cmd": "launchctl print system | less",
+  "undo": ""
+ },
+ "services#1": {
+  "lv": "D",
+  "cmd": "launchctl print gui/$(id -u) | less",
+  "undo": ""
+ },
+ "services#2": {
+  "lv": "D",
+  "cmd": "launchctl kickstart -k gui/$(id -u)/com.example.agent",
+  "undo": ""
+ },
+ "services#3": {
+  "lv": "D",
+  "cmd": "brew services list\nbrew services restart postgresql@17",
+  "undo": ""
+ },
+ "regedit#0": {
+  "lv": "D",
+  "cmd": "defaults domains | tr ',' '\\n'",
+  "undo": ""
+ },
+ "regedit#1": {
+  "lv": "D",
+  "cmd": "defaults read com.apple.finder",
+  "undo": ""
+ },
+ "regedit#2": {
+  "lv": "D",
+  "cmd": "defaults read -g",
+  "undo": ""
+ },
+ "regedit#3": {
+  "lv": "D",
+  "cmd": "plutil -p ~/Library/Preferences/com.apple.finder.plist",
+  "undo": ""
+ },
+ "eventvwr#0": {
+  "lv": "D",
+  "cmd": "log show --last 1h --style compact --predicate 'eventMessage CONTAINS[c] \"error\"'",
+  "undo": ""
+ },
+ "eventvwr#1": {
+  "lv": "D",
+  "cmd": "log stream --predicate 'process == \"Finder\"'",
+  "undo": ""
+ },
+ "uninstall#0": {
+  "lv": "D",
+  "cmd": "brew uninstall --zap --cask <名稱>",
+  "undo": ""
+ },
+ "env-var#2": {
+  "lv": "D",
+  "cmd": "launchctl setenv MY_VAR value",
+  "undo": "launchctl unsetenv MY_VAR"
+ },
+ "uac#0": {
+  "lv": "D",
+  "cmd": "tccutil reset All com.example.app",
+  "undo": ""
+ },
+ "override#0": {
+  "lv": "D",
+  "cmd": "tccutil --info\ntccutil list",
+  "undo": ""
+ },
+ "smartscreen#0": {
+  "lv": "D",
+  "cmd": "xattr -d com.apple.quarantine ./tool",
+  "undo": ""
+ },
+ "run-as-admin#0": {
+  "lv": "D",
+  "cmd": "sed \"s/^#auth/auth/\" /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local",
+  "undo": "sudo rm /etc/pam.d/sudo_local"
+ },
+ "devmgmt#0": {
+  "lv": "D",
+  "cmd": "system_profiler SPUSBDataType",
+  "undo": ""
+ },
+ "devmgmt#1": {
+  "lv": "D",
+  "cmd": "system_profiler SPHardwareDataType",
+  "undo": ""
+ },
+ "diskmgmt#0": {
+  "lv": "D",
+  "cmd": "diskutil list",
+  "undo": ""
+ },
+ "ipconfig#0": {
+  "lv": "D",
+  "cmd": "ipconfig getifaddr en0",
+  "undo": ""
+ },
+ "ipconfig#1": {
+  "lv": "D",
+  "cmd": "scutil --dns | grep nameserver | sort -u",
+  "undo": ""
+ },
+ "ipconfig#2": {
+  "lv": "D",
+  "cmd": "networksetup -listallnetworkservices",
+  "undo": ""
+ },
+ "flushdns#0": {
+  "lv": "D",
+  "cmd": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder",
+  "undo": ""
+ },
+ "bitlocker#0": {
+  "lv": "D",
+  "cmd": "fdesetup status",
+  "undo": ""
+ },
+ "winupdate#0": {
+  "lv": "D",
+  "cmd": "softwareupdate -l",
+  "undo": ""
+ },
+ "winver#0": {
+  "lv": "D",
+  "cmd": "sw_vers",
+  "undo": ""
+ },
+ "sleep#0": {
+  "lv": "D",
+  "cmd": "caffeinate -i dotnet test",
+  "undo": ""
+ },
+ "sleep#1": {
+  "lv": "D",
+  "cmd": "caffeinate -d -t 7200",
+  "undo": ""
+ },
+ "full-path#0": {
+  "lv": "D",
+  "cmd": "defaults write com.apple.finder ShowPathbar -bool true && killall Finder",
+  "undo": "defaults delete com.apple.finder ShowPathbar && killall Finder"
+ },
+ "hidden-files#0": {
+  "lv": "D",
+  "cmd": "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder",
+  "undo": "defaults delete com.apple.finder AppleShowAllFiles && killall Finder"
+ },
+ "extensions#0": {
+  "lv": "D",
+  "cmd": "defaults write -g AppleShowAllExtensions -bool true\ndefaults write com.apple.finder _FXSortFoldersFirst -bool true\nkillall Finder",
+  "undo": "defaults delete -g AppleShowAllExtensions; defaults delete com.apple.finder _FXSortFoldersFirst; killall Finder"
+ },
+ "smb#0": {
+  "lv": "D",
+  "cmd": "defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE",
+  "undo": "defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool FALSE"
+ }
+}

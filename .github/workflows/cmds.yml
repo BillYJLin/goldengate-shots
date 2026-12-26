@@ -1,0 +1,18 @@
+name: cmds
+on:
+  push:
+    paths: ['cmds/**', '.github/workflows/cmds.yml']
+permissions:
+  contents: write
+jobs:
+  cmds:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p mout; python3 cmds/run.py 2>&1 | tee mout/log.txt
+        continue-on-error: true
+        timeout-minutes: 35
+      - run: |
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout --orphan mout; git rm -rfq --cached .; git add -f mout; git commit -qm "output"; git push -f origin mout
