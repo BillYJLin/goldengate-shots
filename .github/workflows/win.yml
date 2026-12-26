@@ -1,0 +1,20 @@
+name: win
+on:
+  push:
+    paths: ['win/**', '.github/workflows/win.yml']
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: .\win\shots.ps1
+        shell: powershell
+        continue-on-error: true
+        timeout-minutes: 20
+      - shell: bash
+        run: |
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout --orphan wout; git rm -rfq --cached .; git add -f wout; git commit -qm "output"; git push -f origin wout
