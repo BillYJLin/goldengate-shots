@@ -1,0 +1,106 @@
+built
+old 1
+  800x600 px 800x600
+  960x540 px 960x540
+  1024x576 px 1024x576
+  1024x768 px 1024x768
+  1280x720 px 1280x720
+  1280x960 px 1280x960
+  1344x756 px 1344x756
+  1344x1008 px 1344x1008
+  1600x900 px 1600x900
+  1600x1200 px 1600x1200
+  1920x1080 px 1920x1080
+  640x480 px 640x480
+apply 1 id 2
+config 0
+main 2 bounds 1440x900
+ready
+/Users/runner/work/goldengate-shots/goldengate-shots/out/p1.png
+  pixelWidth: 2880
+  pixelHeight: 1800
+  dpiWidth: 144.000
+69	Window Server	StatusIndicator	3336,1,28,28	2147483630
+68	Window Server	StatusIndicator	3336,1,28,28	2147483630
+67	Window Server	StatusIndicator	1416,1,28,28	2147483630
+66	Window Server	StatusIndicator	1416,1,28,28	2147483630
+5	Window Server	Menubar	0,0,1440,30	24
+35	Window Server	Menubar	1440,0,1920,30	24
+62	Dock	Dock	0,0,1440,900	20
+65	Finder	runner	260,119,920,436	0
+/Users/runner/work/goldengate-shots/goldengate-shots/out/p1w.png
+  pixelWidth: 1840
+82	Window Server	StatusIndicator	3336,1,28,28	2147483630
+81	Window Server	StatusIndicator	3336,1,28,28	2147483630
+80	Window Server	StatusIndicator	1416,1,28,28	2147483630
+79	Window Server	StatusIndicator	1416,1,28,28	2147483630
+83	loginwindow	Force Quit Applications	215,506,370,310	996
+5	Window Server	Menubar	0,0,1440,30	24
+35	Window Server	Menubar	1440,0,1920,30	24
+62	Dock	Dock	0,0,1440,900	20
+65	Finder	runner	260,119,920,436	0
+code not found
+/opt/homebrew/bin/brew
+Firefox.app
+Google Chrome for Testing.app
+Google Chrome.app
+Microsoft Edge.app
+PowerShell.app
+Python 3.11
+Python 3.12
+Python 3.13
+Python 3.14
+Python 3.15
+Safari.app
+Utilities
+Xcode_27.0.0.app
+Xcode_27.0.app
+Xcode_27.1.0.app
+Xcode_27.1.app
+Xcode_27.2.0.app
+Xcode_27.2.app
+Xcode_27.3_Release_Candidate.app
+Xcode_27.3.0.app
+Xcode_27.3.app
+Xcode_27.app
+Xcode.app
+Big Sur Aerial.madesktop
+Big Sur Coastline.madesktop
+Big Sur Graphic.madesktop
+Big Sur Horizon.madesktop
+Big Sur Mountains.madesktop
+Big Sur Night Grasses.madesktop
+Big Sur Night Succulents.madesktop
+Big Sur Road.madesktop
+Big Sur Shore Rocks.madesktop
+Big Sur Waters Edge.madesktop
+Big Sur.madesktop
+Catalina Clouds.madesktop
+Catalina Coast.madesktop
+Catalina Evening.madesktop
+Catalina Rock.madesktop
+Catalina Shoreline.madesktop
+Catalina Silhouette.madesktop
+Catalina Sunset.madesktop
+Catalina.madesktop
+Chroma Blue.madesktop
+Chroma Red.madesktop
+Dome.madesktop
+Grid Green.madesktop
+Grid Magenta.madesktop
+hello Blue.madesktop
+hello Green.madesktop
+hello Grey.madesktop
+Hello Metallic Blue.madesktop
+Hello Metallic Green.madesktop
+Hello Metallic Orange.madesktop
+Hello Metallic Pink.madesktop
+Hello Metallic Purple.madesktop
+Hello Metallic Silver.madesktop
+Hello Metallic Yellow.madesktop
+hello Orange.madesktop
+hello Purple.madesktop
+hello Red.madesktop
+hello Yellow.madesktop
+iMac Blue.heic
+iMac Green.heic
