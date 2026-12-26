@@ -1,0 +1,19 @@
+name: probe
+on:
+  push:
+    paths: ['tools/probe.sh', '.github/workflows/probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: zsh tools/probe.sh
+        continue-on-error: true
+      - name: 存到 out-probe 分支
+        run: |
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout --orphan out-probe; git rm -rfq --cached .; git add -f out; git commit -qm "probe output"; git push -f origin out-probe
