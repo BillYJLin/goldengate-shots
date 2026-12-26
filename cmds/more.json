@@ -1,0 +1,806 @@
+{
+ "term": [
+  [
+   "檔案#0",
+   "L",
+   "ls -la"
+  ],
+  [
+   "檔案#1",
+   "L",
+   "ls **/*.log"
+  ],
+  [
+   "檔案#2",
+   "L",
+   "tail -n 50 -f app.log"
+  ],
+  [
+   "檔案#3",
+   "L",
+   "grep -rn TODO --include='*.cs' ."
+  ],
+  [
+   "檔案#4",
+   "L",
+   "cp -R src dst"
+  ],
+  [
+   "檔案#5",
+   "L",
+   "rm -rf build"
+  ],
+  [
+   "檔案#6",
+   "L",
+   "mkdir -p a/b/c"
+  ],
+  [
+   "檔案#7",
+   "L",
+   "shasum -a 256 a.zip"
+  ],
+  [
+   "檔案#8",
+   "L",
+   "zip -r a.zip src"
+  ],
+  [
+   "檔案#9",
+   "L",
+   "diff a b"
+  ],
+  [
+   "檔案#10",
+   "D",
+   "open ."
+  ],
+  [
+   "檔案#11",
+   "L",
+   "cat a.txt"
+  ],
+  [
+   "檔案#12",
+   "L",
+   "mv a.txt b.txt"
+  ],
+  [
+   "檔案#13",
+   "L",
+   "echo \"x\" > a.txt"
+  ],
+  [
+   "檔案#14",
+   "L",
+   "find . -name '*.dll'"
+  ],
+  [
+   "檔案#15",
+   "L",
+   "rsync -a --delete src/ dst/"
+  ],
+  [
+   "檔案#16",
+   "L",
+   "du -sh ."
+  ],
+  [
+   "檔案#17",
+   "L",
+   "ls | wc -l"
+  ],
+  [
+   "檔案#18",
+   "L",
+   "iconv -f CP950 -t UTF-8 a.txt"
+  ],
+  [
+   "檔案#19",
+   "D",
+   "chflags hidden a.txt"
+  ],
+  [
+   "檔案#20",
+   "B",
+   "tree"
+  ],
+  [
+   "程序與服務#0",
+   "L",
+   "ps aux | sort -nrk 3 | head -5"
+  ],
+  [
+   "程序與服務#1",
+   "L",
+   "ps -axo rss,comm | awk '$1 > 512000'"
+  ],
+  [
+   "程序與服務#2",
+   "L",
+   "pgrep -fl node"
+  ],
+  [
+   "程序與服務#3",
+   "L",
+   "pkill -x node"
+  ],
+  [
+   "程序與服務#4",
+   "D",
+   "launchctl list"
+  ],
+  [
+   "程序與服務#5",
+   "D",
+   "launchctl kickstart -k gui/$(id -u)/X"
+  ],
+  [
+   "程序與服務#6",
+   "D",
+   "open -a TextEdit"
+  ],
+  [
+   "程序與服務#7",
+   "L",
+   "kill -9 1234"
+  ],
+  [
+   "程序與服務#8",
+   "L",
+   "./long.sh &"
+  ],
+  [
+   "程序與服務#9",
+   "L",
+   "time git status"
+  ],
+  [
+   "程序與服務#10",
+   "L",
+   "sleep 5"
+  ],
+  [
+   "程序與服務#11",
+   "D",
+   "sudo shutdown -r now"
+  ],
+  [
+   "網路#0",
+   "L",
+   "lsof -nP -iTCP:5000 -sTCP:LISTEN"
+  ],
+  [
+   "網路#1",
+   "L",
+   "nc -vz host 443"
+  ],
+  [
+   "網路#2",
+   "L",
+   "curl -fL -o f \"$url\""
+  ],
+  [
+   "網路#3",
+   "L",
+   "curl -fsS \"$url\" | jq ."
+  ],
+  [
+   "網路#4",
+   "L",
+   "dig +short example.com"
+  ],
+  [
+   "網路#5",
+   "D",
+   "ipconfig getifaddr en0"
+  ],
+  [
+   "網路#6",
+   "L",
+   "ping host"
+  ],
+  [
+   "網路#7",
+   "D",
+   "traceroute host"
+  ],
+  [
+   "網路#8",
+   "L",
+   "netstat -rn"
+  ],
+  [
+   "網路#9",
+   "D",
+   "arp -a"
+  ],
+  [
+   "網路#10",
+   "D",
+   "ssh user@srv"
+  ],
+  [
+   "網路#11",
+   "D",
+   "open smb://srv/share"
+  ],
+  [
+   "網路#12",
+   "D",
+   "sudo ipconfig set en0 DHCP"
+  ],
+  [
+   "環境與變數#0",
+   "L",
+   "export FOO=bar"
+  ],
+  [
+   "環境與變數#1",
+   "L",
+   "print -l $path"
+  ],
+  [
+   "環境與變數#2",
+   "L",
+   "which git"
+  ],
+  [
+   "環境與變數#3",
+   "L",
+   "echo $?"
+  ],
+  [
+   "環境與變數#4",
+   "L",
+   "history 1"
+  ],
+  [
+   "環境與變數#5",
+   "D",
+   "code ~/.zshrc"
+  ],
+  [
+   "環境與變數#6",
+   "D",
+   "pbpaste > a.txt"
+  ],
+  [
+   "環境與變數#7",
+   "D",
+   "sw_vers; system_profiler SPHardwareDataType"
+  ],
+  [
+   "環境與變數#8",
+   "L",
+   "printenv"
+  ],
+  [
+   "環境與變數#9",
+   "L",
+   "alias g='git'"
+  ],
+  [
+   "環境與變數#10",
+   "L",
+   "id"
+  ],
+  [
+   "環境與變數#11",
+   "D",
+   "scutil --get ComputerName"
+  ],
+  [
+   "環境與變數#12",
+   "L",
+   "clear"
+  ],
+  [
+   "環境與變數#13",
+   "L",
+   "date +%Y%m%d"
+  ],
+  [
+   "流程與管線#0",
+   "L",
+   "for f in *.txt; do echo \"$f\"; done"
+  ],
+  [
+   "流程與管線#1",
+   "L",
+   "if [[ -e a.txt ]]; then echo yes; fi"
+  ],
+  [
+   "流程與管線#2",
+   "L",
+   "cmd1 && cmd2"
+  ],
+  [
+   "流程與管線#3",
+   "L",
+   "ls *.tmp"
+  ],
+  [
+   "流程與管線#4",
+   "L",
+   "jq -r .name a.json"
+  ],
+  [
+   "流程與管線#5",
+   "D",
+   "man ps"
+  ],
+  [
+   "流程與管線#6",
+   "L",
+   "x=$(git rev-parse HEAD)"
+  ],
+  [
+   "流程與管線#7",
+   "L",
+   "cmd1 > out.txt 2>&1"
+  ],
+  [
+   "流程與管線#8",
+   "L",
+   "cmd1 | tee a.log"
+  ],
+  [
+   "流程與管線#9",
+   "L",
+   "sed 's/old/new/g' a.txt"
+  ],
+  [
+   "流程與管線#10",
+   "L",
+   "sort -u"
+  ],
+  [
+   "流程與管線#11",
+   "L",
+   "head -10"
+  ],
+  [
+   "流程與管線#12",
+   "L",
+   "for i in {1..5}; do echo $i; done"
+  ],
+  [
+   "流程與管線#13",
+   "L",
+   "$1"
+  ]
+ ],
+ "entry": [
+  [
+   "powershell#0",
+   "B",
+   "brew install powershell"
+  ],
+  [
+   "powershell#1",
+   "L",
+   "dotnet tool install --global PowerShell --version 7.6.11"
+  ],
+  [
+   "case#0",
+   "L",
+   "git mv utils.ts tmp.ts && git mv tmp.ts Utils.ts"
+  ],
+  [
+   "case#1",
+   "L",
+   "git ls-files | sort -f | uniq -di"
+  ],
+  [
+   "crlf#0",
+   "L",
+   "git config --global core.autocrlf input"
+  ],
+  [
+   "crlf#1",
+   "L",
+   "cat > .gitattributes <<'EOF'\n* text=auto\n*.sh text eol=lf\n*.sln text eol=crlf\nEOF"
+  ],
+  [
+   "crlf#2",
+   "L",
+   "sed -i.bak $'s/\\r$//' script.sh"
+  ],
+  [
+   "exec-policy#0",
+   "L",
+   "printf '#!/bin/zsh\\necho hello\\n' > hi.sh\nchmod +x hi.sh\n./hi.sh"
+  ],
+  [
+   "profile#0",
+   "L",
+   "cat >> ~/.zshrc <<'EOF'\nautoload -Uz compinit && compinit\nzstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # Tab 補完不分大小寫\nsetopt HIST_IGNORE_ALL_DUPS SHARE_HISTORY\nalias ll='ls -lah'\nEOF"
+  ],
+  [
+   "profile#1",
+   "L",
+   "source ~/.zshrc"
+  ],
+  [
+   "bsd-gnu#0",
+   "L",
+   "sed -i.bak 's/old/new/g' file.txt"
+  ],
+  [
+   "bsd-gnu#1",
+   "B",
+   "brew install coreutils gnu-sed grep"
+  ],
+  [
+   "launchd-job#0",
+   "P",
+   "mkdir -p ~/Library/LaunchAgents\ncat > ~/Library/LaunchAgents/local.daily-report.plist <<EOF\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\"><dict>\n  <key>Label</key><string>local.daily-report</string>\n  <key>ProgramArguments</key><array>\n    <string>/bin/zsh</string><string>-lc</string>\n    <string>$HOME/bin/daily-report.sh</string>\n  </array>\n  <key>StartCalendarInterval</key><dict>\n    <key>Hour</key><integer>9</integer>\n    <key>Minute</key><integer>0</integer>\n  </dict>\n  <key>StandardOutPath</key><string>/tmp/daily-report.log</string>\n  <key>StandardErrorPath</key><string>/tmp/daily-report.err</string>\n</dict></plist>\nEOF"
+  ],
+  [
+   "kill-proc#0",
+   "L",
+   "pkill -x node"
+  ],
+  [
+   "whatif#0",
+   "L",
+   "ls -d build-*"
+  ],
+  [
+   "whatif#1",
+   "L",
+   "rm -rf build-*"
+  ],
+  [
+   "vscode#0",
+   "B",
+   "brew install --cask visual-studio-code"
+  ],
+  [
+   "rider#0",
+   "B",
+   "brew install --cask rider"
+  ],
+  [
+   "dotnet#0",
+   "B",
+   "brew install --cask dotnet-sdk@10"
+  ],
+  [
+   "dotnet#1",
+   "B",
+   "brew install --cask dotnet-sdk"
+  ],
+  [
+   "dotnet#2",
+   "L",
+   "dotnet --info"
+  ],
+  [
+   "dotnet#3",
+   "L",
+   "dotnet publish -c Release -r osx-arm64"
+  ],
+  [
+   "wpf#0",
+   "L",
+   "dotnet build -p:EnableWindowsTargeting=true"
+  ],
+  [
+   "port5000#0",
+   "L",
+   "lsof -nP -iTCP:5000 -sTCP:LISTEN"
+  ],
+  [
+   "git-install#1",
+   "B",
+   "brew install git"
+  ],
+  [
+   "git-cred#0",
+   "B",
+   "brew install gh\ngh auth login"
+  ],
+  [
+   "git-cred#1",
+   "B",
+   "brew install --cask git-credential-manager"
+  ],
+  [
+   "ssh#0",
+   "L",
+   "ssh-keygen -t ecdsa -b 384 -C \"you@example.com\""
+  ],
+  [
+   "ssh#1",
+   "L",
+   "mkdir -p ~/.ssh && cat >> ~/.ssh/config <<'EOF'\nHost *\n  AddKeysToAgent yes\n  IgnoreUnknown UseKeychain\n  UseKeychain yes\n  IdentityFile ~/.ssh/id_ecdsa\nEOF"
+  ],
+  [
+   "docker#0",
+   "B",
+   "brew install colima docker docker-compose\ncolima start --vm-type vz --vz-rosetta"
+  ],
+  [
+   "docker#1",
+   "B",
+   "brew install --cask orbstack"
+  ],
+  [
+   "docker#2",
+   "B",
+   "brew install --cask docker-desktop"
+  ],
+  [
+   "ssms#1",
+   "B",
+   "brew install --cask dbeaver-community"
+  ],
+  [
+   "iis#0",
+   "B",
+   "brew install nginx\nbrew services start nginx"
+  ],
+  [
+   "postgres#0",
+   "B",
+   "brew install postgresql@17\nbrew services start postgresql@17"
+  ],
+  [
+   "copilot#0",
+   "B",
+   "brew install --cask copilot-cli"
+  ],
+  [
+   "node-python#0",
+   "B",
+   "brew install fnm      # Node\nbrew install uv       # Python\nbrew install mise     # 多語言"
+  ],
+  [
+   "rdp#0",
+   "B",
+   "brew install --cask windows-app"
+  ],
+  [
+   "corp-ca#1",
+   "L",
+   "export NODE_EXTRA_CA_CERTS=\"$HOME/certs/corp-root.pem\""
+  ],
+  [
+   "office#0",
+   "B",
+   "brew install --cask microsoft-office"
+  ],
+  [
+   "folder-merge#0",
+   "L",
+   "rsync -anv --ignore-existing 來源/ 目的/"
+  ],
+  [
+   "folder-merge#1",
+   "L",
+   "rsync -a --ignore-existing 來源/ 目的/"
+  ],
+  [
+   "file-in-use#0",
+   "L",
+   "lsof +L1"
+  ],
+  [
+   "file-in-use#1",
+   "L",
+   "lsof 檔案路徑"
+  ],
+  [
+   "folder-size#0",
+   "L",
+   "du -sh -- */ | sort -rh | head -20"
+  ],
+  [
+   "folder-size#1",
+   "L",
+   "find ~ -type f -size +500M 2>/dev/null"
+  ],
+  [
+   "mac-litter#0",
+   "L",
+   "find . \\( -name '.DS_Store' -o -name '._*' \\) -type f -print"
+  ],
+  [
+   "mac-litter#1",
+   "L",
+   "find . \\( -name '.DS_Store' -o -name '._*' \\) -type f -delete"
+  ],
+  [
+   "dev-folder#0",
+   "L",
+   "mkdir -p ~/Developer && cd ~/Developer"
+  ],
+  [
+   "eject#0",
+   "L",
+   "lsof +D /Volumes/USB"
+  ],
+  [
+   "dual-pane#0",
+   "B",
+   "brew install --cask marta"
+  ],
+  [
+   "dual-pane#1",
+   "B",
+   "brew install --cask forklift"
+  ],
+  [
+   "remap#0",
+   "B",
+   "brew install --cask karabiner-elements"
+  ],
+  [
+   "batch-rename#0",
+   "L",
+   "autoload -Uz zmv\nzmv -n '(*).jpeg' '$1.jpg'"
+  ],
+  [
+   "filename-rules#0",
+   "L",
+   "find . -mindepth 1 \\( -name '*[<>:\"\\\\|?*]*' -o -name '*[. ]' \\)"
+  ],
+  [
+   "disk-space#0",
+   "L",
+   "du -sh ~/* ~/.[^.]* 2>/dev/null | sort -rh | head -10"
+  ],
+  [
+   "sysinternals#0",
+   "L",
+   "lsof ./app.log"
+  ],
+  [
+   "sysinternals#1",
+   "L",
+   "lsof -p 1234"
+  ],
+  [
+   "proxy#0",
+   "L",
+   "export https_proxy=http://proxy.example.com:8080\nexport no_proxy=localhost,127.0.0.1"
+  ],
+  [
+   "cloud-cli#0",
+   "B",
+   "brew install kubernetes-cli helm"
+  ],
+  [
+   "cloud-cli#1",
+   "B",
+   "brew install awscli\nbrew install --cask azure-cli"
+  ],
+  [
+   "msbuild#0",
+   "L",
+   "dotnet msbuild -version"
+  ],
+  [
+   "autohotkey#0",
+   "B",
+   "brew install --cask hammerspoon"
+  ],
+  [
+   "everything#1",
+   "L",
+   "find ~ -name 'appsettings*.json' 2>/dev/null"
+  ],
+  [
+   "notepadpp#0",
+   "B",
+   "brew install --cask coteditor"
+  ],
+  [
+   "winmerge#1",
+   "B",
+   "brew install --cask beyond-compare"
+  ],
+  [
+   "winmerge#2",
+   "L",
+   "diff -rq dirA dirB"
+  ],
+  [
+   "tortoisegit#0",
+   "B",
+   "brew install --cask fork\nbrew install --cask github"
+  ],
+  [
+   "fiddler#0",
+   "B",
+   "brew install --cask proxyman\nbrew install --cask mitmproxy\nbrew install --cask wireshark-app\nbrew install --cask postman"
+  ],
+  [
+   "winscp#0",
+   "B",
+   "brew install --cask cyberduck"
+  ],
+  [
+   "sharex#0",
+   "B",
+   "brew install --cask shottr"
+  ],
+  [
+   "dotnet-tools#0",
+   "B",
+   "brew install --cask linqpad"
+  ],
+  [
+   "dotnet-tools#1",
+   "L",
+   "dotnet tool install --global dotnet-dump"
+  ],
+  [
+   "onedrive#0",
+   "B",
+   "brew install --cask onedrive"
+  ],
+  [
+   "daily-apps#0",
+   "B",
+   "brew install --cask slack\nbrew install --cask zoom\nbrew install --cask notion"
+  ],
+  [
+   "remote-help#0",
+   "B",
+   "brew install --cask anydesk\nbrew install --cask teamviewer"
+  ],
+  [
+   "taskmgr#0",
+   "L",
+   "ps aux | sort -nrk 3 | head -5"
+  ],
+  [
+   "env-var#0",
+   "L",
+   "echo 'export DOTNET_CLI_TELEMETRY_OPTOUT=1' >> ~/.zprofile"
+  ],
+  [
+   "env-var#1",
+   "L",
+   "cat >> ~/.zprofile <<'EOF'\ntypeset -U path\npath=(\"$HOME/bin\" $path)\nEOF"
+  ],
+  [
+   "icacls#0",
+   "L",
+   "chmod +x script.sh"
+  ],
+  [
+   "icacls#1",
+   "L",
+   "chmod 600 ~/.ssh/id_ecdsa"
+  ],
+  [
+   "netstat#0",
+   "L",
+   "lsof -nP -iTCP:5000 -sTCP:LISTEN"
+  ],
+  [
+   "netstat#1",
+   "L",
+   "lsof -nP -iTCP -sTCP:LISTEN"
+  ],
+  [
+   "winver#1",
+   "L",
+   "uname -m"
+  ],
+  [
+   "shortcut#0",
+   "L",
+   "ln -s /path/to/source link-name"
+  ],
+  [
+   "zip#0",
+   "L",
+   "zip -r out.zip folder -x \"*.DS_Store\" -x \"*__MACOSX*\""
+  ]
+ ]
+}

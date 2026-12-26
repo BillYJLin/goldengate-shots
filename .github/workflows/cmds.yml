@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p mout; python3 cmds/run.py 2>&1 | tee mout/log.txt
+      - run: mkdir -p mout; python3 cmds/more.py 2>&1 | tee mout/log.txt
         continue-on-error: true
         timeout-minutes: 25
       - run: |
