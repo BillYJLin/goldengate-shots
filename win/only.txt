@@ -1,1 +1,1 @@
-explorer viewmenu terminal notepad
+explorer ctx

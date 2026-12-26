@@ -2,8 +2,8 @@
 Start-Transcript wout\log.txt | Out-Null
 $P='C:\Users\you\source\repos\shop-api'; $sh=New-Object -ComObject Shell.Application
 Tidy; NoWsl; Keys 27; [U]::Wins(); Shot desk
-Step explorer { Start-Process explorer $P; Start-Sleep 5; Place 'File Explorer' 150 90 1400 780; WinShot explorer 'File Explorer'
-  NoWsl; Start-Sleep 1; Click 900 640 1; Start-Sleep 1; Click 1060 435; Start-Sleep 1; Shot ctx; Keys 27; Keys 27; Keys 27 }
+Step explorer { Start-Process explorer $P; Start-Sleep 5; Place 'File Explorer' 150 90 1400 780; WinShot explorer 'File Explorer' }
+Step ctx { NoWsl; Start-Sleep 5; NoWsl; Start-Sleep 1; Place 'File Explorer' 150 90 1400 780; Click 900 640 1; Start-Sleep 1; Click 1060 435; Start-Sleep 1; Shot ctx; Keys 27; Keys 27; Keys 27 }
 Step viewmenu { NoWsl; Click 975 256; Start-Sleep 1; Shot viewmenu0; Keys 38; Start-Sleep -Milliseconds 300; Keys 39; Start-Sleep 1; Shot viewmenu; Keys 27; Keys 27; Keys 27 }
 Step altenter { $sh.NameSpace($P).ParseName('appsettings.json').InvokeVerb('properties'); Start-Sleep 3; WinShot props 'Properties'; Shot props-full; CloseWin 'Properties' }
 Step snap { Place 'File Explorer' 150 90 1400 780; Keys 91,90; Start-Sleep 2; Shot snap; Keys 27; Keys 27 }
