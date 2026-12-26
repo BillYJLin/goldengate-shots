@@ -1,0 +1,180 @@
+ok 檔案#0 | ls -la | aff    64 Dec 26 05:58 USB ⏎ -rw-r--r--    1 runner  staff     0 Dec 26 05:58 utils.ts ⏎ -rw-r--r--    1 runner  staff     0 Dec 26 05:58 x.tmp ⏎ -rw-r--r--    1 runner  staff     0 Dec 26 05:58 y.log
+ok 檔案#1 | ls **/*.log | app.log ⏎ y.log
+ok 檔案#2 | tail -n 50 app.log | log
+ok 檔案#3 | grep -rn TODO --include='*.cs' . | ./src/T.cs:1:TODO x
+ok 檔案#4 | cp -R src dst | 
+ok 檔案#5 | rm -rf build | 
+ok 檔案#6 | mkdir -p a/b/c | 
+ok 檔案#7 | shasum -a 256 a.zip | c26122d0bcaa7caa657da04accf26d36a8b4bb553744958e3b7b4a5778d18c29  a.zip
+ok 檔案#8 | zip -r a.zip src | updating: src/ (stored 0%) ⏎ updating: src/sub/ (stored 0%) ⏎ updating: src/T.cs (stored 0%) ⏎ updating: src/z.dll (stored 0%)
+ok 檔案#9 | diff a b | File a/b is a directory while file b is a regular file
+ok 檔案#10 | open . | 
+ok 檔案#11 | cat a.txt | old
+ok 檔案#12 | mv a.txt b.txt | 
+ok 檔案#13 | echo "x" > a.txt | 
+ok 檔案#14 | find . -name '*.dll' | ./src/z.dll
+ok 檔案#15 | rsync -a --delete src/ dst/ | 
+ok 檔案#16 | du -sh . | 168K	.
+ok 檔案#17 | ls | wc -l | 27
+ok 檔案#18 | iconv -f CP950 -t UTF-8 big5.txt | 中
+ok 檔案#19 | chflags hidden a.txt | 
+127 檔案#20 | tree | zsh:1: command not found: tree
+ok 程序與服務#0 | ps aux | sort -nrk 3 | head -5 |  root                99   4.3  0.2 488748976  13296   ??  Ss    5:56AM   0:05.34 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+ok 程序與服務#1 | ps -axo rss,comm | awk '$1 > 512000' | RSS COMM
+1 程序與服務#2 | pgrep -fl node | 
+1 程序與服務#3 | pkill -x node | 
+ok 程序與服務#4 | launchctl list | ontactsd ⏎ -	0	com.apple.cvmsCompAgent3600_x86_64 ⏎ -	0	com.apple.speech.speechsynthesisd.arm64 ⏎ 491	0	com.apple.CoreRoutine.helperservice ⏎ 303	0	com.apple.distnoted.xpc.agent ⏎ 484	0	com.apple.geod
+ok 程序與服務#5 | launchctl kickstart -k gui/$(id -u)/com.apple.Finder | 
+ok 程序與服務#6 | open -a TextEdit | 
+ok 程序與服務#7 | (sleep 9 & kill -9 $!) | 
+ok 程序與服務#8 | ./long.sh & | 
+ok 程序與服務#9 | time git status | .txt ⏎ 	long.sh ⏎ 	script.sh ⏎ 	src/ ⏎ 	x.tmp ⏎ 	y.log ⏎ 	"\344\276\206\346\272\220/" ⏎  ⏎ nothing added to commit but untracked files present ⏎ git status  0.01s user 0.01s system 87% cpu 0.026 total
+ok 程序與服務#10 | sleep 1 | 
+SKIP 程序與服務#11 | sudo shutdown -r now
+1 網路#0 | lsof -nP -iTCP:5000 -sTCP:LISTEN | 
+ok 網路#1 | nc -vz github.com 443 | Connection to github.com port 443 [tcp/https] succeeded!
+ok 網路#2 | curl -fL -o f "https://formulae.brew.sh/api/formula/jq.json" |   Upload   Total   Spent    Left  Speed ⏎   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  4547  100  4547    0     0  43616      0 --:--:-- --:--:-- --:--:-- 43721
+ok 網路#3 | curl -fsS "https://formulae.brew.sh/api/formula/jq.json" | jq . | 65d": { ⏎         "jq": 811509, ⏎         "jq --HEAD": 3236 ⏎       } ⏎     }, ⏎     "build_error": { ⏎       "30d": { ⏎         "jq": 1 ⏎       } ⏎     } ⏎   }, ⏎   "generated_date": "2026-12-26" ⏎ }
+ok 網路#4 | dig +short example.com | 172.66.147.243 ⏎ 104.20.23.154
+ok 網路#5 | ipconfig getifaddr en0 | 192.168.64.3
+ok 網路#6 | ping -c 1 127.0.0.1 | 7.0.0.1: icmp_seq=0 ttl=64 time=0.064 ms ⏎  ⏎ --- 127.0.0.1 ping statistics --- ⏎ 1 packets transmitted, 1 packets received, 0.0% packet loss ⏎ round-trip min/avg/max/stddev = 0.064/0.064/0.064/nan ms
+ok 網路#7 | traceroute -m 1 1.1.1.1 | traceroute to 1.1.1.1 (1.1.1.1), 1 hops max, 40 byte packets ⏎  1  * * *
+ok 網路#8 | netstat -rn |                     fe80::1e1a:d698:b1b0:5bfb%utun2         UmCI                utun2        ⏎ ff02::%utun3/32                         fe80::ce81:b1c:bd2c:69e%utun3           UmCI                utun3
+ok 網路#9 | arp -a | 
+SKIP 網路#10 | ssh user@srv
+ok 網路#11 | open /tmp | 
+SKIP 網路#12 | sudo ipconfig set en0 DHCP
+ok 環境與變數#0 | export FOO=bar | 
+ok 環境與變數#1 | print -l $path | orm-tools ⏎ /Library/Frameworks/Python.framework/Versions/Current/bin ⏎ /Library/Frameworks/Mono.framework/Versions/Current/Commands ⏎ /usr/bin ⏎ /bin ⏎ /usr/sbin ⏎ /sbin ⏎ /Users/runner/.dotnet/tools
+ok 環境與變數#2 | which git | /opt/homebrew/bin/git
+ok 環境與變數#3 | echo $? | 0
+SKIP 環境與變數#4 | history 1
+127 環境與變數#5 | code ~/.zshrc | zsh:1: command not found: code
+ok 環境與變數#6 | pbpaste > a.txt | 
+ok 環境與變數#7 | sw_vers; system_profiler SPHardwareDataType | ial Number (system): ZP2RLCNLV6 ⏎       Hardware UUID: C5A3496E-6140-5911-9168-E007A05F9861 ⏎       Provisioning UDID: 80ef9cdb2b32bb82966adb4d5dffbb62919d7651 ⏎       Activation Lock Status: Disabled
+ok 環境與變數#8 | printenv | TION=__run ⏎ DOTNET_MULTILEVEL_LOOKUP=0 ⏎ HOMEBREW_NO_ENV_HINTS=1 ⏎ TERM=xterm-256color ⏎ COLUMNS=120 ⏎ OLDPWD=/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-lwserx3v ⏎ _=/usr/bin/printenv
+ok 環境與變數#9 | alias g='git' | 
+ok 環境與變數#10 | id | operator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae),701(com.apple.sharepoint.group.1)
+ok 環境與變數#11 | scutil --get ComputerName | iad20-fj918-82af2859-eb59-48ed-9bef-544ea886db5d-66DC35466053
+SKIP 環境與變數#12 | clear
+ok 環境與變數#13 | date +%Y%m%d | 20261226
+ok 流程與管線#0 | for f in *.txt; do echo "$f"; done | a.txt ⏎ big5.txt ⏎ file.txt
+ok 流程與管線#1 | if [[ -e a.txt ]]; then echo yes; fi | yes
+ok 流程與管線#2 | echo 1 && echo 2 | 1 ⏎ 2
+ok 流程與管線#3 | ls *.tmp | x.tmp
+ok 流程與管線#4 | jq -r .name a.json | n
+ok 流程與管線#5 | man ps | xact. ⏎  ⏎      The ppss utility does not correctly display argument lists containing ⏎      multibyte characters. ⏎  ⏎  macOS 27.0                    March 20, 2005                           PS(1)
+ok 流程與管線#6 | x=$(git rev-parse HEAD) | 
+ok 流程與管線#7 | echo 1 > out.txt 2>&1 | 
+ok 流程與管線#8 | echo 1 | tee a.log | 1
+ok 流程與管線#9 | sed 's/old/new/g' a.txt | new
+ok 流程與管線#10 | sort -u | 
+ok 流程與管線#11 | head -10 | 
+ok 流程與管線#12 | for i in {1..5}; do echo $i; done | 1 ⏎ 2 ⏎ 3 ⏎ 4 ⏎ 5
+SKIP 流程與管線#13 | $1
+ok powershell#0 | brew install --dry-run powershell | ew/downloads/238945113d07585d301f5bff8a8b37b1692972271cbe824f358cfa3558541cf2--powershell-7.7.1.bottle_manifest.json ⏎ [34m==>[0m [1mWould install 1 dependency for powershell:[0m ⏎ dotnet 11.0.101
+ok powershell#1 | dotnet tool install --global PowerShell --version 7.6.11 | Skipping NuGet package signature verification. ⏎ You can invoke the tool using the following command: pwsh ⏎ Tool 'powershell' (version '7.6.11') was successfully installed.
+ok case#0 | git mv utils.ts tmp.ts && git mv tmp.ts Utils.ts | 
+ok case#1 | git ls-files | sort -f | uniq -di | 
+ok crlf#0 | git config --global core.autocrlf input | 
+ok crlf#1 | cat > .gitattributes <<'EOF' ⏎ * text=auto ⏎ *.sh text eol=lf ⏎ *.sln text eol=crlf ⏎ EOF | 
+ok crlf#2 | sed -i.bak $'s/\r$//' script.sh | 
+ok exec-policy#0 | printf '#!/bin/zsh\necho hello\n' > hi.sh ⏎ chmod +x hi.sh ⏎ ./hi.sh | hello
+ok profile#0 | cat >> ~/.zshrc <<'EOF' ⏎ autoload -Uz compinit && compinit ⏎ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}= | 
+SKIP profile#1 | source ~/.zshrc
+ok bsd-gnu#0 | sed -i.bak 's/old/new/g' file.txt | 
+ok bsd-gnu#1 | brew install --dry-run coreutils gnu-sed grep | a189095ef9ae7d30074a9dbafa080[0m ⏎ Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/d689d2a17fc9caa2a42a23705071877f3dc923d5063c7dd33fa767e91c801751--grep-3.12.bottle_manifest.json
+ok launchd-job#0 | mkdir -p ~/Library/LaunchAgents ⏎ cat > ~/Library/LaunchAgents/local.daily-report.plist <<EOF ⏎ <?xml version= | 
+1 kill-proc#0 | pkill -x node | 
+ok whatif#0 | ls -d build-* | build-1
+ok whatif#1 | rm -rf build-* | 
+ok vscode#0 | brew install --dry-run --cask visual-studio-code | [34m==>[0m [1mWould install 1 cask:[0m ⏎ visual-studio-code
+ok rider#0 | brew install --dry-run --cask rider | [34m==>[0m [1mWould install 1 cask:[0m ⏎ rider
+ok dotnet#0 | brew install --dry-run --cask dotnet-sdk@10 | [34m==>[0m [1mWould install 1 cask:[0m ⏎ dotnet-sdk@10 ⏎ [34m==>[0m [1mWould install 1 dependency for dotnet-sdk@10:[0m ⏎ dotnet-sdk
+ok dotnet#1 | brew install --dry-run --cask dotnet-sdk | [34m==>[0m [1mWould install 1 cask:[0m ⏎ dotnet-sdk
+ok dotnet#2 | dotnet --info |         [1] ⏎   DOTNET_SKIP_FIRST_TIME_EXPERIENCE        [1] ⏎  ⏎ global.json file: ⏎   Not found ⏎  ⏎ Learn more: ⏎   https://aka.ms/dotnet/info ⏎  ⏎ Download .NET: ⏎   https://aka.ms/dotnet/download
+ok dotnet#3 | dotnet publish -c Release -r osx-arm64 | 93jd7q8v9s6f0dn0m0000gn/T/m-k783htp8/app/bin/Release/net11.0/osx-arm64/app.dll ⏎   app -> /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-k783htp8/app/bin/Release/net11.0/osx-arm64/publish/
+ok wpf#0 | dotnet build -p:EnableWindowsTargeting=true | app -> /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-iuxhagpf/app/bin/Debug/net11.0-windows/app.dll ⏎  ⏎ Build succeeded. ⏎     0 Warning(s) ⏎     0 Error(s) ⏎  ⏎ Time Elapsed 00:00:02.37
+1 port5000#0 | lsof -nP -iTCP:5000 -sTCP:LISTEN | 
+ok git-install#1 | brew install --dry-run git | [33mWarning:[0m git 2.56.1 is already installed and up-to-date. ⏎ To reinstall 2.56.1, run: ⏎   brew reinstall git
+SKIP git-cred#0 | brew install gh
+gh auth login
+ok git-cred#1 | brew install --dry-run --cask git-credential-manager | [34m==>[0m [1mWould install 1 cask:[0m ⏎ git-credential-manager
+SKIP ssh#0 | ssh-keygen -t ecdsa -b 384 -C "you@example.com"
+ok ssh#1 | mkdir -p ~/.ssh && cat >> ~/.ssh/config <<'EOF' ⏎ Host * ⏎   AddKeysToAgent yes ⏎   IgnoreUnknown UseKeychain  | 
+SKIP docker#0 | brew install colima docker docker-compose
+colima start --vm-type vz --vz-rosetta
+ok docker#1 | brew install --dry-run --cask orbstack | [34m==>[0m [1mWould install 1 cask:[0m ⏎ orbstack
+ok docker#2 | brew install --dry-run --cask docker-desktop | [34m==>[0m [1mWould install 1 cask:[0m ⏎ docker-desktop
+ok ssms#1 | brew install --dry-run --cask dbeaver-community | [34m==>[0m [1mWould install 1 cask:[0m ⏎ dbeaver-community
+ok iis#0 | brew install --dry-run nginx | 41bf5a5187050ee2fd096db90[0m ⏎ Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/9244cf357597fcc05f41c1e7661d1acf85fa9a2d76da65cce70f17d89febf851--nginx-1.31.11.bottle_manifest.json
+ok postgres#0 | brew install --dry-run postgresql@17 | 1671d709183833ba268[0m ⏎ Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/0b562a7485d9a65cf0f22d3c7b41fcea2aa347955c8eb07b79bed165bbb00182--postgresql@17-17.12.bottle_manifest.json
+ok copilot#0 | brew install --dry-run --cask copilot-cli | [34m==>[0m [1mWould install 1 cask:[0m ⏎ copilot-cli
+ok node-python#0 | brew install --dry-run fnm      # Node ⏎ brew install --dry-run uv       # Python ⏎ brew install --dry-run mis | 39da664158f3ff46fae8d427[0m ⏎ Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/90a6df82f9617b2e0cf4da1a26d6c4e991c588a4abe3a5fdec3d89d4235fd1b0--mise-2026.12.9.bottle_manifest.json
+ok rdp#0 | brew install --dry-run --cask windows-app | [34m==>[0m [1mWould install 1 cask:[0m ⏎ windows-app
+ok corp-ca#1 | export NODE_EXTRA_CA_CERTS="$HOME/certs/corp-root.pem" | 
+ok office#0 | brew install --dry-run --cask microsoft-office | [34m==>[0m [1mWould install 1 cask:[0m ⏎ microsoft-office
+ok folder-merge#0 | rsync -anv --ignore-existing 來源/ 目的/ | Transfer starting: 2 files ⏎ 1 ⏎  ⏎ sent 108 bytes  received 26 bytes  32682 bytes/sec ⏎ total size is 2  speedup is 0.01
+ok folder-merge#1 | rsync -a --ignore-existing 來源/ 目的/ | 
+ok file-in-use#0 | lsof +L1 | 8     0 2354116 /Library/Preferences/com.apple.networkextension.uuidcache.plist ⏎ swtranspa 5243 runner  txt    REG   1,15    77368     0 2314361 /private/var/db/diagnostics/logd/.plist-cache.evzzg1tZ
+1 file-in-use#1 | lsof app.log | 
+ok folder-size#0 | du -sh -- */ | sort -rh | head -20 | 4.0K	src/ ⏎ 4.0K	dirB/ ⏎ 4.0K	dirA/ ⏎ 4.0K	來源/ ⏎   0B	USB/ ⏎   0B	my/ ⏎   0B	folder/ ⏎   0B	dst/ ⏎   0B	build/ ⏎   0B	build-1/ ⏎   0B	bin/ ⏎   0B	a/ ⏎   0B	目的/
+ok folder-size#1 | find ~/Desktop -type f -size +500M 2>/dev/null | 
+ok mac-litter#0 | find . \( -name '.DS_Store' -o -name '._*' \) -type f -print | ./.DS_Store ⏎ ./._z
+ok mac-litter#1 | find . \( -name '.DS_Store' -o -name '._*' \) -type f -delete | 
+ok dev-folder#0 | mkdir -p ~/Developer && cd ~/Developer | 
+1 eject#0 | lsof +D $PWD/USB | 
+ok dual-pane#0 | brew install --dry-run --cask marta | [34m==>[0m [1mWould install 1 cask:[0m ⏎ marta
+ok dual-pane#1 | brew install --dry-run --cask forklift | [34m==>[0m [1mWould install 1 cask:[0m ⏎ forklift
+ok remap#0 | brew install --dry-run --cask karabiner-elements | [34m==>[0m [1mWould install 1 cask:[0m ⏎ karabiner-elements
+ok batch-rename#0 | autoload -Uz zmv ⏎ zmv -n '(*).jpeg' '$1.jpg' | mv -- 1.jpeg 1.jpg
+ok filename-rules#0 | find . -mindepth 1 \( -name '*[<>:"\\|?*]*' -o -name '*[. ]' \) | ./bad .
+ok disk-space#0 | du -sh ~/Desktop ~/.zsh* 2>/dev/null | sort -rh | head -10 | 4.0K	/Users/runner/.zshrc ⏎   0B	/Users/runner/Desktop
+1 sysinternals#0 | lsof ./app.log | 
+ok sysinternals#1 | lsof -p $$ | f    5950 runner    4   PIPE 0xb94fd6e0fe63e6c5    16384                     ->0xb21720231a18dafa ⏎ lsof    5950 runner    5   PIPE 0x50b2eda7b828a7cc    16384                     ->0x8358b4c74b182e65
+ok proxy#0 | export https_proxy=http://proxy.example.com:8080 ⏎ export no_proxy=localhost,127.0.0.1 | 
+ok cloud-cli#0 | brew install --dry-run kubernetes-cli helm | 9e7280a7a7632c40428d2e1d2256[0m ⏎ Already downloaded: /Users/runner/Library/Caches/Homebrew/downloads/c042d2ef91856780cad123b6c4b1792a1d5c94b7001a43d25261e6ed8d199646--helm-4.3.3.bottle_manifest.json
+ok cloud-cli#1 | brew install awscli ⏎ brew install --dry-run --cask azure-cli | ⏎ Bash completion has been installed to: ⏎   /opt/homebrew/etc/bash_completion.d ⏎ [34m==>[0m [1mawscli[0m ⏎ The "examples" directory has been installed to: ⏎   /opt/homebrew/share/awscli/examples
+ok msbuild#0 | dotnet msbuild -version | 18.12.4.57004
+ok autohotkey#0 | brew install --dry-run --cask hammerspoon | [34m==>[0m [1mWould install 1 cask:[0m ⏎ hammerspoon
+ok everything#1 | find ~/Desktop -name 'appsettings*.json' 2>/dev/null | 
+ok notepadpp#0 | brew install --dry-run --cask coteditor | [34m==>[0m [1mWould install 1 cask:[0m ⏎ coteditor
+ok winmerge#1 | brew install --dry-run --cask beyond-compare | [34m==>[0m [1mWould install 1 cask:[0m ⏎ beyond-compare
+1 winmerge#2 | diff -rq dirA dirB | Files dirA/q and dirB/q differ
+ok tortoisegit#0 | brew install --dry-run --cask fork ⏎ brew install --dry-run --cask github | [34m==>[0m [1mWould install 1 cask:[0m ⏎ fork ⏎ [34m==>[0m [1mWould install 1 cask:[0m ⏎ github
+ok fiddler#0 | brew install --dry-run --cask proxyman ⏎ brew install --dry-run --cask mitmproxy ⏎ brew install --dry-run --ca | tall 1 cask:[0m ⏎ proxyman ⏎ [34m==>[0m [1mWould install 1 cask:[0m ⏎ mitmproxy ⏎ [34m==>[0m [1mWould install 1 cask:[0m ⏎ wireshark-app ⏎ [34m==>[0m [1mWould install 1 cask:[0m ⏎ postman
+ok winscp#0 | brew install --dry-run --cask cyberduck | [34m==>[0m [1mWould install 1 cask:[0m ⏎ cyberduck
+ok sharex#0 | brew install --dry-run --cask shottr | [34m==>[0m [1mWould install 1 cask:[0m ⏎ shottr
+ok dotnet-tools#0 | brew install --dry-run --cask linqpad | [34m==>[0m [1mWould install 1 cask:[0m ⏎ linqpad
+ok dotnet-tools#1 | dotnet tool install --global dotnet-dump | Skipping NuGet package signature verification. ⏎ You can invoke the tool using the following command: dotnet-dump ⏎ Tool 'dotnet-dump' (version '11.0.756701') was successfully installed.
+ok onedrive#0 | brew install --dry-run --cask onedrive | [34m==>[0m [1mWould install 1 cask:[0m ⏎ onedrive
+ok daily-apps#0 | brew install --dry-run --cask slack ⏎ brew install --dry-run --cask zoom ⏎ brew install --dry-run --cask notio | [34m==>[0m [1mWould install 1 cask:[0m ⏎ slack ⏎ [34m==>[0m [1mWould install 1 cask:[0m ⏎ zoom ⏎ [34m==>[0m [1mWould install 1 cask:[0m ⏎ notion
+ok remote-help#0 | brew install --dry-run --cask anydesk ⏎ brew install --dry-run --cask teamviewer | [34m==>[0m [1mWould install 1 cask:[0m ⏎ anydesk ⏎ [34m==>[0m [1mWould install 1 cask:[0m ⏎ teamviewer
+ok taskmgr#0 | ps aux | sort -nrk 3 | head -5 | AM   0:00.27 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared -s mdworker -c MDSImporterWorker -m com.apple.mdworker.shared
+ok env-var#0 | echo 'export DOTNET_CLI_TELEMETRY_OPTOUT=1' >> ~/.zprofile | 
+ok env-var#1 | cat >> ~/.zprofile <<'EOF' ⏎ typeset -U path ⏎ path=("$HOME/bin" $path) ⏎ EOF | 
+ok icacls#0 | chmod +x script.sh | 
+1 icacls#1 | chmod 600 ~/.ssh/id_ecdsa | chmod: /Users/runner/.ssh/id_ecdsa: No such file or directory
+1 netstat#0 | lsof -nP -iTCP:5000 -sTCP:LISTEN | 
+1 netstat#1 | lsof -nP -iTCP -sTCP:LISTEN | 
+ok winver#1 | uname -m | arm64
+ok shortcut#0 | ln -s $PWD/a.txt link-name | 
+ok zip#0 | zip -r out.zip folder -x "*.DS_Store" -x "*__MACOSX*" | adding: folder/ (stored 0%)
+ODBC 13 files, 820.8KB, built in 2 seconds
+[32m==>[0m [1mCaveats[0m
+[34m==>[0m [1mmsodbcsql18[0m
+If you installed this formula with the registration option (default), you'll
+need to manually remove [ODBC Driver 18 for SQL Server] section from
+odbcinst.ini after the formula is uninstalled. This can be done by executing
+the following command:
+    odbcinst -u -d -n "ODBC Driver 18 for SQL Server"
+ odbcsql18/18.7.2.1... (11 files, 2MB)
+Uninstalling /opt/homebrew/Cellar/mssql-tools18/18.7.1.1... (13 files, 820.8KB)
+[32m==>[0m [1mAutoremoving 3 unneeded formulae:[0m
+libtool
+m4
+unixodbc
+Uninstalling /opt/homebrew/Cellar/unixodbc/2.3.14... (48 files, 2.2MB)
+Uninstalling /opt/homebrew/Cellar/libtool/2.6.2... (78 files, 4.2MB)
+Uninstalling /opt/homebrew/Cellar/m4/1.4.21... (14 files, 819.2KB)
+

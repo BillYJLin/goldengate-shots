@@ -1,0 +1,752 @@
+{
+ "檔案#0": {
+  "rc": 0,
+  "cmd": "ls -la",
+  "out": "t\ndrwxr-xr-x    2 runner  staff    64 Dec 26 05:58 folder\n-rwxr-xr-x    1 runner  staff    18 Dec 26 05:58 long.sh\ndrwxr-xr-x    2 runner  staff    64 Dec 26 05:58 my\n-rw-r--r--    1 runner  staff     9 Dec 26 05:58 script.sh\ndrwxr-xr-x    5 runner  staff   160 Dec 26 05:58 src\ndrwxr-xr-x    2 runner  staff    64 Dec 26 05:58 USB\n-rw-r--r--    1 runner  staff     0 Dec 26 05:58 utils.ts\n-rw-r--r--    1 runner  staff     0 Dec 26 05:58 x.tmp\n-rw-r--r--    1 runner  staff     0 Dec 26 05:58 y.log\n"
+ },
+ "檔案#1": {
+  "rc": 0,
+  "cmd": "ls **/*.log",
+  "out": "app.log\ny.log\n"
+ },
+ "檔案#2": {
+  "rc": 0,
+  "cmd": "tail -n 50 app.log",
+  "out": "log\n"
+ },
+ "檔案#3": {
+  "rc": 0,
+  "cmd": "grep -rn TODO --include='*.cs' .",
+  "out": "./src/T.cs:1:TODO x\n"
+ },
+ "檔案#4": {
+  "rc": 0,
+  "cmd": "cp -R src dst",
+  "out": ""
+ },
+ "檔案#5": {
+  "rc": 0,
+  "cmd": "rm -rf build",
+  "out": ""
+ },
+ "檔案#6": {
+  "rc": 0,
+  "cmd": "mkdir -p a/b/c",
+  "out": ""
+ },
+ "檔案#7": {
+  "rc": 0,
+  "cmd": "shasum -a 256 a.zip",
+  "out": "c26122d0bcaa7caa657da04accf26d36a8b4bb553744958e3b7b4a5778d18c29  a.zip\n"
+ },
+ "檔案#8": {
+  "rc": 0,
+  "cmd": "zip -r a.zip src",
+  "out": "updating: src/ (stored 0%)\nupdating: src/sub/ (stored 0%)\nupdating: src/T.cs (stored 0%)\nupdating: src/z.dll (stored 0%)\n"
+ },
+ "檔案#9": {
+  "rc": 0,
+  "cmd": "diff a b",
+  "out": "File a/b is a directory while file b is a regular file\n"
+ },
+ "檔案#10": {
+  "rc": 0,
+  "cmd": "open .",
+  "out": ""
+ },
+ "檔案#11": {
+  "rc": 0,
+  "cmd": "cat a.txt",
+  "out": "old\n"
+ },
+ "檔案#12": {
+  "rc": 0,
+  "cmd": "mv a.txt b.txt",
+  "out": ""
+ },
+ "檔案#13": {
+  "rc": 0,
+  "cmd": "echo \"x\" > a.txt",
+  "out": ""
+ },
+ "檔案#14": {
+  "rc": 0,
+  "cmd": "find . -name '*.dll'",
+  "out": "./src/z.dll\n"
+ },
+ "檔案#15": {
+  "rc": 0,
+  "cmd": "rsync -a --delete src/ dst/",
+  "out": ""
+ },
+ "檔案#16": {
+  "rc": 0,
+  "cmd": "du -sh .",
+  "out": "168K\t.\n"
+ },
+ "檔案#17": {
+  "rc": 0,
+  "cmd": "ls | wc -l",
+  "out": "      27\n"
+ },
+ "檔案#18": {
+  "rc": 0,
+  "cmd": "iconv -f CP950 -t UTF-8 big5.txt",
+  "out": "中"
+ },
+ "檔案#19": {
+  "rc": 0,
+  "cmd": "chflags hidden a.txt",
+  "out": ""
+ },
+ "檔案#20": {
+  "rc": 127,
+  "cmd": "tree",
+  "out": "zsh:1: command not found: tree\n"
+ },
+ "程序與服務#0": {
+  "rc": 0,
+  "cmd": "ps aux | sort -nrk 3 | head -5",
+  "out": "  62544   ??  Us    5:56AM   0:01.22 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\nrunner             363  10.2  1.6 489095488 120016   ??  S     5:56AM   0:04.43 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder\nroot                99   4.3  0.2 488748976  13296   ??  Ss    5:56AM   0:05.34 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd\n"
+ },
+ "程序與服務#1": {
+  "rc": 0,
+  "cmd": "ps -axo rss,comm | awk '$1 > 512000'",
+  "out": "   RSS COMM\n"
+ },
+ "程序與服務#2": {
+  "rc": 1,
+  "cmd": "pgrep -fl node",
+  "out": ""
+ },
+ "程序與服務#3": {
+  "rc": 1,
+  "cmd": "pkill -x node",
+  "out": ""
+ },
+ "程序與服務#4": {
+  "rc": 0,
+  "cmd": "launchctl list",
+  "out": "adata.mdbulkimport\n1018\t0\tcom.apple.mdworker.shared.01000000-0000-0000-0000-000000000000\n-\t0\tcom.apple.iokit.IOServiceAuthorizeAgent\n-\t0\tcom.apple.cvmsCompAgent3600_arm64\n-\t0\tcom.apple.WorkflowKit.ShortcutsViewService\n367\t0\tcom.apple.carboncore.csnameddata\n-\t0\tcom.apple.mdworker.application\n476\t0\tcom.apple.contactsd\n-\t0\tcom.apple.cvmsCompAgent3600_x86_64\n-\t0\tcom.apple.speech.speechsynthesisd.arm64\n491\t0\tcom.apple.CoreRoutine.helperservice\n303\t0\tcom.apple.distnoted.xpc.agent\n484\t0\tcom.apple.geod\n"
+ },
+ "程序與服務#5": {
+  "rc": 0,
+  "cmd": "launchctl kickstart -k gui/$(id -u)/com.apple.Finder",
+  "out": ""
+ },
+ "程序與服務#6": {
+  "rc": 0,
+  "cmd": "open -a TextEdit",
+  "out": ""
+ },
+ "程序與服務#7": {
+  "rc": 0,
+  "cmd": "(sleep 9 & kill -9 $!)",
+  "out": ""
+ },
+ "程序與服務#8": {
+  "rc": 0,
+  "cmd": "./long.sh &",
+  "out": ""
+ },
+ "程序與服務#9": {
+  "rc": 0,
+  "cmd": "time git status",
+  "out": "On branch master\nUntracked files:\n\t.DS_Store\n\t._z\n\t1.jpeg\n\ta.json\n\ta.zip\n\tapp.log\n\tb\n\tbad .\n\tbig5.txt\n\tdirA/\n\tdirB/\n\tfile.txt\n\tlong.sh\n\tscript.sh\n\tsrc/\n\tx.tmp\n\ty.log\n\t\"\\344\\276\\206\\346\\272\\220/\"\n\nnothing added to commit but untracked files present\ngit status  0.01s user 0.01s system 87% cpu 0.026 total\n"
+ },
+ "程序與服務#10": {
+  "rc": 0,
+  "cmd": "sleep 1",
+  "out": ""
+ },
+ "網路#0": {
+  "rc": 1,
+  "cmd": "lsof -nP -iTCP:5000 -sTCP:LISTEN",
+  "out": ""
+ },
+ "網路#1": {
+  "rc": 0,
+  "cmd": "nc -vz github.com 443",
+  "out": "Connection to github.com port 443 [tcp/https] succeeded!\n"
+ },
+ "網路#2": {
+  "rc": 0,
+  "cmd": "curl -fL -o f \"https://formulae.brew.sh/api/formula/jq.json\"",
+  "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100  4547  100  4547    0     0  43616      0 --:--:-- --:--:-- --:--:-- 43721\n"
+ },
+ "網路#3": {
+  "rc": 0,
+  "cmd": "curl -fsS \"https://formulae.brew.sh/api/formula/jq.json\" | jq .",
+  "out": "   \"90d\": {\n        \"jq\": 184899,\n        \"jq --HEAD\": 125\n      },\n      \"365d\": {\n        \"jq\": 836701,\n        \"jq --HEAD\": 3236\n      }\n    },\n    \"install_on_request\": {\n      \"30d\": {\n        \"jq\": 53224,\n        \"jq --HEAD\": 34\n      },\n      \"90d\": {\n        \"jq\": 168243,\n        \"jq --HEAD\": 125\n      },\n      \"365d\": {\n        \"jq\": 811509,\n        \"jq --HEAD\": 3236\n      }\n    },\n    \"build_error\": {\n      \"30d\": {\n        \"jq\": 1\n      }\n    }\n  },\n  \"generated_date\": \"2026-12-26\"\n}\n"
+ },
+ "網路#4": {
+  "rc": 0,
+  "cmd": "dig +short example.com",
+  "out": "172.66.147.243\n104.20.23.154\n"
+ },
+ "網路#5": {
+  "rc": 0,
+  "cmd": "ipconfig getifaddr en0",
+  "out": "192.168.64.3\n"
+ },
+ "網路#6": {
+  "rc": 0,
+  "cmd": "ping -c 1 127.0.0.1",
+  "out": "PING 127.0.0.1 (127.0.0.1): 56 data bytes\n64 bytes from 127.0.0.1: icmp_seq=0 ttl=64 time=0.064 ms\n\n--- 127.0.0.1 ping statistics ---\n1 packets transmitted, 1 packets received, 0.0% packet loss\nround-trip min/avg/max/stddev = 0.064/0.064/0.064/nan ms\n"
+ },
+ "網路#7": {
+  "rc": 0,
+  "cmd": "traceroute -m 1 1.1.1.1",
+  "out": "traceroute to 1.1.1.1 (1.1.1.1), 1 hops max, 40 byte packets\n 1  * * *\n"
+ },
+ "網路#8": {
+  "rc": 0,
+  "cmd": "netstat -rn",
+  "out": "               UmCI                  en0       \nff02::%utun0/32                         fe80::4388:5717:da6e:4000%utun0         UmCI                utun0       \nff02::%utun1/32                         fe80::d8c8:2071:87b1:4df9%utun1         UmCI                utun1       \nff02::%utun2/32                         fe80::1e1a:d698:b1b0:5bfb%utun2         UmCI                utun2       \nff02::%utun3/32                         fe80::ce81:b1c:bd2c:69e%utun3           UmCI                utun3       \n"
+ },
+ "網路#9": {
+  "rc": 0,
+  "cmd": "arp -a",
+  "out": ""
+ },
+ "網路#11": {
+  "rc": 0,
+  "cmd": "open /tmp",
+  "out": ""
+ },
+ "環境與變數#0": {
+  "rc": 0,
+  "cmd": "export FOO=bar",
+  "out": ""
+ },
+ "環境與變數#1": {
+  "rc": 0,
+  "cmd": "print -l $path",
+  "out": "uby/gems/3.4.0/bin\n/opt/homebrew/opt/ruby@3.4/bin\n/Users/runner/.local/bin\n/opt/homebrew/bin\n/opt/homebrew/sbin\n/Users/runner/.cargo/bin\n/usr/local/opt/curl/bin\n/usr/local/bin\n/usr/local/sbin\n/Users/runner/bin\n/Users/runner/.yarn/bin\n/Users/runner/Library/Android/sdk/tools\n/Users/runner/Library/Android/sdk/platform-tools\n/Library/Frameworks/Python.framework/Versions/Current/bin\n/Library/Frameworks/Mono.framework/Versions/Current/Commands\n/usr/bin\n/bin\n/usr/sbin\n/sbin\n/Users/runner/.dotnet/tools\n"
+ },
+ "環境與變數#2": {
+  "rc": 0,
+  "cmd": "which git",
+  "out": "/opt/homebrew/bin/git\n"
+ },
+ "環境與變數#3": {
+  "rc": 0,
+  "cmd": "echo $?",
+  "out": "0\n"
+ },
+ "環境與變數#5": {
+  "rc": 127,
+  "cmd": "code ~/.zshrc",
+  "out": "zsh:1: command not found: code\n"
+ },
+ "環境與變數#6": {
+  "rc": 0,
+  "cmd": "pbpaste > a.txt",
+  "out": ""
+ },
+ "環境與變數#7": {
+  "rc": 0,
+  "cmd": "sw_vers; system_profiler SPHardwareDataType",
+  "out": "\n    Hardware Overview:\n\n      Model Name: Apple Virtual Machine 1\n      Model Identifier: VirtualMac2,1\n      Model Number: VM0001LL/A\n      Chip: Apple M1 (Virtual)\n      Total Number of Cores: 3\n      Memory: 7 GB\n      System Firmware Version: 20457.1.29\n      OS Loader Version: 20457.1.29\n      Serial Number (system): ZP2RLCNLV6\n      Hardware UUID: C5A3496E-6140-5911-9168-E007A05F9861\n      Provisioning UDID: 80ef9cdb2b32bb82966adb4d5dffbb62919d7651\n      Activation Lock Status: Disabled\n\n"
+ },
+ "環境與變數#8": {
+  "rc": 0,
+  "cmd": "printenv",
+  "out": "he/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/\nOSLogRateLimit=64\nGITHUB_REPOSITORY=BillYJLin/goldengate-shots\nGOROOT_1_26_ARM64=/Users/runner/hostedtoolcache/go/1.26.12/arm64\nGITHUB_PATH=/Users/runner/work/_temp/_runner_file_commands/add_path_1519fcd7-9554-47bc-9a5f-c6dcd2f4db95\nGITHUB_ACTION=__run\nDOTNET_MULTILEVEL_LOOKUP=0\nHOMEBREW_NO_ENV_HINTS=1\nTERM=xterm-256color\nCOLUMNS=120\nOLDPWD=/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-lwserx3v\n_=/usr/bin/printenv\n"
+ },
+ "環境與變數#9": {
+  "rc": 0,
+  "cmd": "alias g='git'",
+  "out": ""
+ },
+ "環境與變數#10": {
+  "rc": 0,
+  "cmd": "id",
+  "out": "uid=501(runner) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),264(_webdeveloper),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae),701(com.apple.sharepoint.group.1)\n"
+ },
+ "環境與變數#11": {
+  "rc": 0,
+  "cmd": "scutil --get ComputerName",
+  "out": "iad20-fj918-82af2859-eb59-48ed-9bef-544ea886db5d-66DC35466053\n"
+ },
+ "環境與變數#13": {
+  "rc": 0,
+  "cmd": "date +%Y%m%d",
+  "out": "20261226\n"
+ },
+ "流程與管線#0": {
+  "rc": 0,
+  "cmd": "for f in *.txt; do echo \"$f\"; done",
+  "out": "a.txt\nbig5.txt\nfile.txt\n"
+ },
+ "流程與管線#1": {
+  "rc": 0,
+  "cmd": "if [[ -e a.txt ]]; then echo yes; fi",
+  "out": "yes\n"
+ },
+ "流程與管線#2": {
+  "rc": 0,
+  "cmd": "echo 1 && echo 2",
+  "out": "1\n2\n"
+ },
+ "流程與管線#3": {
+  "rc": 0,
+  "cmd": "ls *.tmp",
+  "out": "x.tmp\n"
+ },
+ "流程與管線#4": {
+  "rc": 0,
+  "cmd": "jq -r .name a.json",
+  "out": "n\n"
+ },
+ "流程與管線#5": {
+  "rc": 0,
+  "cmd": "man ps",
+  "out": " the Version 3 of the Single UNIX Specification\n     (“SUSv3”) standard.\n\nH\bHI\bIS\bST\bTO\bOR\bRY\bY\n     The p\bps\bs command appeared in Version 4 AT&T UNIX.\n\nB\bBU\bUG\bGS\bS\n     Since p\bps\bs cannot run faster than the system and is run as any other\n     scheduled process, the information it displays can never be exact.\n\n     The p\bps\bs utility does not correctly display argument lists containing\n     multibyte characters.\n\n macOS 27.0                    March 20, 2005                           PS(1)\n"
+ },
+ "流程與管線#6": {
+  "rc": 0,
+  "cmd": "x=$(git rev-parse HEAD)",
+  "out": ""
+ },
+ "流程與管線#7": {
+  "rc": 0,
+  "cmd": "echo 1 > out.txt 2>&1",
+  "out": ""
+ },
+ "流程與管線#8": {
+  "rc": 0,
+  "cmd": "echo 1 | tee a.log",
+  "out": "1\n"
+ },
+ "流程與管線#9": {
+  "rc": 0,
+  "cmd": "sed 's/old/new/g' a.txt",
+  "out": "new\n"
+ },
+ "流程與管線#10": {
+  "rc": 0,
+  "cmd": "sort -u",
+  "out": ""
+ },
+ "流程與管線#11": {
+  "rc": 0,
+  "cmd": "head -10",
+  "out": ""
+ },
+ "流程與管線#12": {
+  "rc": 0,
+  "cmd": "for i in {1..5}; do echo $i; done",
+  "out": "1\n2\n3\n4\n5\n"
+ },
+ "powershell#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run powershell",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 formula:\u001b[0m\npowershell 7.7.1 (25.1MB)\n\u001b[34m==>\u001b[0m \u001b[1mDownloading https://ghcr.io/v2/homebrew/core/powershell/manifests/sha256:50153777812e5184f184b3f8f749a4d0337f47170728a69ef42135798504426c\u001b[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/238945113d07585d301f5bff8a8b37b1692972271cbe824f358cfa3558541cf2--powershell-7.7.1.bottle_manifest.json\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 dependency for powershell:\u001b[0m\ndotnet 11.0.101\n"
+ },
+ "powershell#1": {
+  "rc": 0,
+  "cmd": "dotnet tool install --global PowerShell --version 7.6.11",
+  "out": "Skipping NuGet package signature verification.\nYou can invoke the tool using the following command: pwsh\nTool 'powershell' (version '7.6.11') was successfully installed.\n"
+ },
+ "case#0": {
+  "rc": 0,
+  "cmd": "git mv utils.ts tmp.ts && git mv tmp.ts Utils.ts",
+  "out": ""
+ },
+ "case#1": {
+  "rc": 0,
+  "cmd": "git ls-files | sort -f | uniq -di",
+  "out": ""
+ },
+ "crlf#0": {
+  "rc": 0,
+  "cmd": "git config --global core.autocrlf input",
+  "out": ""
+ },
+ "crlf#1": {
+  "rc": 0,
+  "cmd": "cat > .gitattributes <<'EOF'\n* text=auto\n*.sh text eol=lf\n*.sln text eol=crlf\nEOF",
+  "out": ""
+ },
+ "crlf#2": {
+  "rc": 0,
+  "cmd": "sed -i.bak $'s/\\r$//' script.sh",
+  "out": ""
+ },
+ "exec-policy#0": {
+  "rc": 0,
+  "cmd": "printf '#!/bin/zsh\\necho hello\\n' > hi.sh\nchmod +x hi.sh\n./hi.sh",
+  "out": "hello\n"
+ },
+ "profile#0": {
+  "rc": 0,
+  "cmd": "cat >> ~/.zshrc <<'EOF'\nautoload -Uz compinit && compinit\nzstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'   # Tab 補完不分大小寫\nsetopt HIST_IGNORE_ALL_DUPS SHARE_HISTORY\nalias ll='ls -lah'\nEOF",
+  "out": ""
+ },
+ "bsd-gnu#0": {
+  "rc": 0,
+  "cmd": "sed -i.bak 's/old/new/g' file.txt",
+  "out": ""
+ },
+ "bsd-gnu#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run coreutils gnu-sed grep",
+  "out": "b0cd61b74\u001b[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/7595e4e852a1d081868522e5d7317df0c5ef4cd3cc193259cc3d5199ffccef9e--gnu-sed-4.10.bottle_manifest.json\n\u001b[34m==>\u001b[0m \u001b[1mDownloading https://ghcr.io/v2/homebrew/core/grep/manifests/sha256:42629ae1b7842b37819bd7a51e16c2c869aa189095ef9ae7d30074a9dbafa080\u001b[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/d689d2a17fc9caa2a42a23705071877f3dc923d5063c7dd33fa767e91c801751--grep-3.12.bottle_manifest.json\n"
+ },
+ "launchd-job#0": {
+  "rc": 0,
+  "cmd": "mkdir -p ~/Library/LaunchAgents\ncat > ~/Library/LaunchAgents/local.daily-report.plist <<EOF\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\"><dict>\n  <key>Label</key><string>local.daily-report</string>\n  <key>ProgramArguments</key><array>\n    <string>/bin/zsh</string><string>-lc</string>\n    <string>$HOME/bin/daily-report.sh</string>\n  </array>\n  <key>StartCalendarInterval</key><dict>\n    <key>Hour</key><integer>9</integer>\n    <key>Minute</key><integer>0</integer>\n  </dict>\n  <key>StandardOutPath</key><string>/tmp/daily-report.log</string>\n  <key>StandardErrorPath</key><string>/tmp/daily-report.err</string>\n</dict></plist>\nEOF",
+  "out": ""
+ },
+ "kill-proc#0": {
+  "rc": 1,
+  "cmd": "pkill -x node",
+  "out": ""
+ },
+ "whatif#0": {
+  "rc": 0,
+  "cmd": "ls -d build-*",
+  "out": "build-1\n"
+ },
+ "whatif#1": {
+  "rc": 0,
+  "cmd": "rm -rf build-*",
+  "out": ""
+ },
+ "vscode#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask visual-studio-code",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nvisual-studio-code\n"
+ },
+ "rider#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask rider",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nrider\n"
+ },
+ "dotnet#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask dotnet-sdk@10",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ndotnet-sdk@10\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 dependency for dotnet-sdk@10:\u001b[0m\ndotnet-sdk\n"
+ },
+ "dotnet#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask dotnet-sdk",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ndotnet-sdk\n"
+ },
+ "dotnet#2": {
+  "rc": 0,
+  "cmd": "dotnet --info",
+  "out": "ore.App]\n  Microsoft.NETCore.App 10.0.16 [/Users/runner/.dotnet/shared/Microsoft.NETCore.App]\n  Microsoft.NETCore.App 11.0.1 [/Users/runner/.dotnet/shared/Microsoft.NETCore.App]\n\nOther architectures found:\n  None\n\nEnvironment variables:\n  DOTNET_MULTILEVEL_LOOKUP                 [0]\n  DOTNET_NOLOGO                            [1]\n  DOTNET_SKIP_FIRST_TIME_EXPERIENCE        [1]\n\nglobal.json file:\n  Not found\n\nLearn more:\n  https://aka.ms/dotnet/info\n\nDownload .NET:\n  https://aka.ms/dotnet/download\n"
+ },
+ "dotnet#3": {
+  "rc": 0,
+  "cmd": "dotnet publish -c Release -r osx-arm64",
+  "out": "  Determining projects to restore...\n  Restored /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-k783htp8/app/app.csproj (in 39 ms).\n  app -> /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-k783htp8/app/bin/Release/net11.0/osx-arm64/app.dll\n  app -> /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-k783htp8/app/bin/Release/net11.0/osx-arm64/publish/\n"
+ },
+ "wpf#0": {
+  "rc": 0,
+  "cmd": "dotnet build -p:EnableWindowsTargeting=true",
+  "out": "  Determining projects to restore...\n  Restored /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-iuxhagpf/app/app.csproj (in 1.67 sec).\n  app -> /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/m-iuxhagpf/app/bin/Debug/net11.0-windows/app.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.37\n"
+ },
+ "port5000#0": {
+  "rc": 1,
+  "cmd": "lsof -nP -iTCP:5000 -sTCP:LISTEN",
+  "out": ""
+ },
+ "git-install#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run git",
+  "out": "\u001b[33mWarning:\u001b[0m git 2.56.1 is already installed and up-to-date.\nTo reinstall 2.56.1, run:\n  brew reinstall git\n"
+ },
+ "git-cred#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask git-credential-manager",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ngit-credential-manager\n"
+ },
+ "ssh#1": {
+  "rc": 0,
+  "cmd": "mkdir -p ~/.ssh && cat >> ~/.ssh/config <<'EOF'\nHost *\n  AddKeysToAgent yes\n  IgnoreUnknown UseKeychain\n  UseKeychain yes\n  IdentityFile ~/.ssh/id_ecdsa\nEOF",
+  "out": ""
+ },
+ "docker#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask orbstack",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\norbstack\n"
+ },
+ "docker#2": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask docker-desktop",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ndocker-desktop\n"
+ },
+ "ssms#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask dbeaver-community",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ndbeaver-community\n"
+ },
+ "iis#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run nginx",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 formula:\u001b[0m\nnginx 1.31.11 (1.6MB)\n\u001b[34m==>\u001b[0m \u001b[1mDownloading https://ghcr.io/v2/homebrew/core/nginx/manifests/sha256:5191fd78f358d55ccd0513334af1d21e2b4128a41bf5a5187050ee2fd096db90\u001b[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/9244cf357597fcc05f41c1e7661d1acf85fa9a2d76da65cce70f17d89febf851--nginx-1.31.11.bottle_manifest.json\n"
+ },
+ "postgres#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run postgresql@17",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 formula:\u001b[0m\npostgresql@17 17.12 (20.5MB)\n\u001b[34m==>\u001b[0m \u001b[1mDownloading https://ghcr.io/v2/homebrew/core/postgresql/17/manifests/sha256:0bbfc297b53a96cbdf4cab7205a515aaa9e351c15bf091671d709183833ba268\u001b[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/0b562a7485d9a65cf0f22d3c7b41fcea2aa347955c8eb07b79bed165bbb00182--postgresql@17-17.12.bottle_manifest.json\n"
+ },
+ "copilot#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask copilot-cli",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ncopilot-cli\n"
+ },
+ "node-python#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run fnm      # Node\nbrew install --dry-run uv       # Python\nbrew install --dry-run mise     # 多語言",
+  "out": "ownloads/c8a35cf6c1060635f098a4d7c7a43fa941168e17f8c0d2f41f56ccd92ce9243f--uv-0.13.16.bottle_manifest.json\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 formula:\u001b[0m\nmise 2026.12.9 (90.3MB)\n\u001b[34m==>\u001b[0m \u001b[1mDownloading https://ghcr.io/v2/homebrew/core/mise/manifests/sha256:f97647ee9e8b3cadc8f05a686a7660e1efa3acb239da664158f3ff46fae8d427\u001b[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/90a6df82f9617b2e0cf4da1a26d6c4e991c588a4abe3a5fdec3d89d4235fd1b0--mise-2026.12.9.bottle_manifest.json\n"
+ },
+ "rdp#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask windows-app",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nwindows-app\n"
+ },
+ "corp-ca#1": {
+  "rc": 0,
+  "cmd": "export NODE_EXTRA_CA_CERTS=\"$HOME/certs/corp-root.pem\"",
+  "out": ""
+ },
+ "office#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask microsoft-office",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nmicrosoft-office\n"
+ },
+ "folder-merge#0": {
+  "rc": 0,
+  "cmd": "rsync -anv --ignore-existing 來源/ 目的/",
+  "out": "Transfer starting: 2 files\n1\n\nsent 108 bytes  received 26 bytes  32682 bytes/sec\ntotal size is 2  speedup is 0.01\n"
+ },
+ "folder-merge#1": {
+  "rc": 0,
+  "cmd": "rsync -a --ignore-existing 來源/ 目的/",
+  "out": ""
+ },
+ "file-in-use#0": {
+  "rc": 0,
+  "cmd": "lsof +L1",
+  "out": "cache.evzzg1tZ\nSafariBoo 4445 runner  txt    REG   1,15    77368     0 2314361 /private/var/db/diagnostics/logd/.plist-cache.evzzg1tZ\ndataacces 4446 runner  txt    REG   1,15    77368     0 2314361 /private/var/db/diagnostics/logd/.plist-cache.evzzg1tZ\ndataacces 4446 runner  txt    REG   1,15     5648     0 2354116 /Library/Preferences/com.apple.networkextension.uuidcache.plist\nswtranspa 5243 runner  txt    REG   1,15    77368     0 2314361 /private/var/db/diagnostics/logd/.plist-cache.evzzg1tZ\n"
+ },
+ "file-in-use#1": {
+  "rc": 1,
+  "cmd": "lsof app.log",
+  "out": ""
+ },
+ "folder-size#0": {
+  "rc": 0,
+  "cmd": "du -sh -- */ | sort -rh | head -20",
+  "out": "4.0K\tsrc/\n4.0K\tdirB/\n4.0K\tdirA/\n4.0K\t來源/\n  0B\tUSB/\n  0B\tmy/\n  0B\tfolder/\n  0B\tdst/\n  0B\tbuild/\n  0B\tbuild-1/\n  0B\tbin/\n  0B\ta/\n  0B\t目的/\n"
+ },
+ "folder-size#1": {
+  "rc": 0,
+  "cmd": "find ~/Desktop -type f -size +500M 2>/dev/null",
+  "out": ""
+ },
+ "mac-litter#0": {
+  "rc": 0,
+  "cmd": "find . \\( -name '.DS_Store' -o -name '._*' \\) -type f -print",
+  "out": "./.DS_Store\n./._z\n"
+ },
+ "mac-litter#1": {
+  "rc": 0,
+  "cmd": "find . \\( -name '.DS_Store' -o -name '._*' \\) -type f -delete",
+  "out": ""
+ },
+ "dev-folder#0": {
+  "rc": 0,
+  "cmd": "mkdir -p ~/Developer && cd ~/Developer",
+  "out": ""
+ },
+ "eject#0": {
+  "rc": 1,
+  "cmd": "lsof +D $PWD/USB",
+  "out": ""
+ },
+ "dual-pane#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask marta",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nmarta\n"
+ },
+ "dual-pane#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask forklift",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nforklift\n"
+ },
+ "remap#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask karabiner-elements",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nkarabiner-elements\n"
+ },
+ "batch-rename#0": {
+  "rc": 0,
+  "cmd": "autoload -Uz zmv\nzmv -n '(*).jpeg' '$1.jpg'",
+  "out": "mv -- 1.jpeg 1.jpg\n"
+ },
+ "filename-rules#0": {
+  "rc": 0,
+  "cmd": "find . -mindepth 1 \\( -name '*[<>:\"\\\\|?*]*' -o -name '*[. ]' \\)",
+  "out": "./bad .\n"
+ },
+ "disk-space#0": {
+  "rc": 0,
+  "cmd": "du -sh ~/Desktop ~/.zsh* 2>/dev/null | sort -rh | head -10",
+  "out": "4.0K\t/Users/runner/.zshrc\n  0B\t/Users/runner/Desktop\n"
+ },
+ "sysinternals#0": {
+  "rc": 1,
+  "cmd": "lsof ./app.log",
+  "out": ""
+ },
+ "sysinternals#1": {
+  "rc": 0,
+  "cmd": "lsof -p $$",
+  "out": "/dyld\nlsof    5950 runner    0u   CHR                3,2      0t0                 328 /dev/null\nlsof    5950 runner    1   PIPE 0x339c608471a1b811    16384                     ->0xa4ecfc7165fe1411\nlsof    5950 runner    2   PIPE 0x339c608471a1b811    16384                     ->0xa4ecfc7165fe1411\nlsof    5950 runner    4   PIPE 0xb94fd6e0fe63e6c5    16384                     ->0xb21720231a18dafa\nlsof    5950 runner    5   PIPE 0x50b2eda7b828a7cc    16384                     ->0x8358b4c74b182e65\n"
+ },
+ "proxy#0": {
+  "rc": 0,
+  "cmd": "export https_proxy=http://proxy.example.com:8080\nexport no_proxy=localhost,127.0.0.1",
+  "out": ""
+ },
+ "cloud-cli#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run kubernetes-cli helm",
+  "out": "[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/22d1f65dc2368986473ce30f72d80ae7c577ea860d1dfc5ab9958bea60d13619--kubernetes-cli-1.37.4.bottle_manifest.json\n\u001b[34m==>\u001b[0m \u001b[1mDownloading https://ghcr.io/v2/homebrew/core/helm/manifests/sha256:393f99f8148d3fef023b6955c69a744610c19e7280a7a7632c40428d2e1d2256\u001b[0m\nAlready downloaded: /Users/runner/Library/Caches/Homebrew/downloads/c042d2ef91856780cad123b6c4b1792a1d5c94b7001a43d25261e6ed8d199646--helm-4.3.3.bottle_manifest.json\n"
+ },
+ "cloud-cli#1": {
+  "rc": 0,
+  "cmd": "brew install awscli\nbrew install --dry-run --cask azure-cli",
+  "out": "ottle manifests\u001b[0m\n✔︎ Bottle Manifest awscli (2.44.1)\n\u001b[32m==>\u001b[0m \u001b[1mFetching downloads for: \u001b[32mawscli\u001b[39m\u001b[0m\n✔︎ Bottle awscli (2.44.1)\n\u001b[34m==>\u001b[0m \u001b[1mPouring awscli--2.44.1.arm64_golden_gate.bottle.tar.gz\u001b[0m\n🍺  /opt/homebrew/Cellar/awscli/2.44.1: 15,291 files, 183.7MB\n\u001b[32m==>\u001b[0m \u001b[1mCaveats\u001b[0m\nBash completion has been installed to:\n  /opt/homebrew/etc/bash_completion.d\n\u001b[34m==>\u001b[0m \u001b[1mawscli\u001b[0m\nThe \"examples\" directory has been installed to:\n  /opt/homebrew/share/awscli/examples\n"
+ },
+ "msbuild#0": {
+  "rc": 0,
+  "cmd": "dotnet msbuild -version",
+  "out": "18.12.4.57004\n"
+ },
+ "autohotkey#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask hammerspoon",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nhammerspoon\n"
+ },
+ "everything#1": {
+  "rc": 0,
+  "cmd": "find ~/Desktop -name 'appsettings*.json' 2>/dev/null",
+  "out": ""
+ },
+ "notepadpp#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask coteditor",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ncoteditor\n"
+ },
+ "winmerge#1": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask beyond-compare",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nbeyond-compare\n"
+ },
+ "winmerge#2": {
+  "rc": 1,
+  "cmd": "diff -rq dirA dirB",
+  "out": "Files dirA/q and dirB/q differ\n"
+ },
+ "tortoisegit#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask fork\nbrew install --dry-run --cask github",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nfork\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ngithub\n"
+ },
+ "fiddler#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask proxyman\nbrew install --dry-run --cask mitmproxy\nbrew install --dry-run --cask wireshark-app\nbrew install --dry-run --cask postman",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nproxyman\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nmitmproxy\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nwireshark-app\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\npostman\n"
+ },
+ "winscp#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask cyberduck",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\ncyberduck\n"
+ },
+ "sharex#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask shottr",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nshottr\n"
+ },
+ "dotnet-tools#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask linqpad",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nlinqpad\n"
+ },
+ "dotnet-tools#1": {
+  "rc": 0,
+  "cmd": "dotnet tool install --global dotnet-dump",
+  "out": "Skipping NuGet package signature verification.\nYou can invoke the tool using the following command: dotnet-dump\nTool 'dotnet-dump' (version '11.0.756701') was successfully installed.\n"
+ },
+ "onedrive#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask onedrive",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nonedrive\n"
+ },
+ "daily-apps#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask slack\nbrew install --dry-run --cask zoom\nbrew install --dry-run --cask notion",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nslack\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nzoom\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nnotion\n"
+ },
+ "remote-help#0": {
+  "rc": 0,
+  "cmd": "brew install --dry-run --cask anydesk\nbrew install --dry-run --cask teamviewer",
+  "out": "\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nanydesk\n\u001b[34m==>\u001b[0m \u001b[1mWould install 1 cask:\u001b[0m\nteamviewer\n"
+ },
+ "taskmgr#0": {
+  "rc": 0,
+  "cmd": "ps aux | sort -nrk 3 | head -5",
+  "out": "8797648  34640   ??  U     6:00AM   0:00.25 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared -s mdworker -c MDSImporterWorker -m com.apple.mdworker.shared\nrunner            8185  13.5  0.5 488798080  33680   ??  U     6:00AM   0:00.27 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared -s mdworker -c MDSImporterWorker -m com.apple.mdworker.shared\n"
+ },
+ "env-var#0": {
+  "rc": 0,
+  "cmd": "echo 'export DOTNET_CLI_TELEMETRY_OPTOUT=1' >> ~/.zprofile",
+  "out": ""
+ },
+ "env-var#1": {
+  "rc": 0,
+  "cmd": "cat >> ~/.zprofile <<'EOF'\ntypeset -U path\npath=(\"$HOME/bin\" $path)\nEOF",
+  "out": ""
+ },
+ "icacls#0": {
+  "rc": 0,
+  "cmd": "chmod +x script.sh",
+  "out": ""
+ },
+ "icacls#1": {
+  "rc": 1,
+  "cmd": "chmod 600 ~/.ssh/id_ecdsa",
+  "out": "chmod: /Users/runner/.ssh/id_ecdsa: No such file or directory\n"
+ },
+ "netstat#0": {
+  "rc": 1,
+  "cmd": "lsof -nP -iTCP:5000 -sTCP:LISTEN",
+  "out": ""
+ },
+ "netstat#1": {
+  "rc": 1,
+  "cmd": "lsof -nP -iTCP -sTCP:LISTEN",
+  "out": ""
+ },
+ "winver#1": {
+  "rc": 0,
+  "cmd": "uname -m",
+  "out": "arm64\n"
+ },
+ "shortcut#0": {
+  "rc": 0,
+  "cmd": "ln -s $PWD/a.txt link-name",
+  "out": ""
+ },
+ "zip#0": {
+  "rc": 0,
+  "cmd": "zip -r out.zip folder -x \"*.DS_Store\" -x \"*__MACOSX*\"",
+  "out": "  adding: folder/ (stored 0%)\n"
+ }
+}
