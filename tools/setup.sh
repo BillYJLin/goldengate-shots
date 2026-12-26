@@ -5,6 +5,7 @@ clang -fobjc-arc -framework Foundation -framework CoreGraphics tools/vdisplay.m 
 (nohup /tmp/vd 1440 900 > /tmp/vd.txt 2>&1 &); sleep 8; tail -2 /tmp/vd.txt
 sudo systemsetup -settimezone Asia/Taipei >/dev/null 2>&1
 defaults write -g AppleLanguages -array zh-Hant-TW en-US; defaults write -g AppleLocale zh_TW
+sudo defaults write /Library/Preferences/.GlobalPreferences AppleLanguages -array zh-Hant-TW en-US; sudo languagesetup -langspec zh_TW 2>&1 | tail -1
 defaults write -g AppleShowScrollBars -string WhenScrolling; defaults write -g NSQuitAlwaysKeepsWindows -bool false
 defaults write com.apple.menuextra.clock Show24Hour -bool true
 defaults write com.apple.dock persistent-apps -array; defaults write com.apple.dock show-recents -bool false; defaults write com.apple.dock tilesize -int 52
