@@ -13,6 +13,9 @@ public class U {
   [DllImport("user32.dll")] public static extern void keybd_event(byte k,byte s,int f,int e);
   [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int hh,bool r);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(IntPtr h,out int pid);
+  public static int Pid(long h){ int p; GetWindowThreadProcessId(new IntPtr(h),out p); return p; }
+  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,int m,IntPtr w,IntPtr l);
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h,int c);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h,int a,out RECT r,int s);
@@ -46,3 +49,7 @@ function Place($t,$x,$y,$w,$h){ $p=Find-Win $t; if($p){ $k=[IntPtr][long]$p[0]; 
 function Click($x,$y,$right){ [void][U]::SetCursorPos($x,$y); Start-Sleep -Milliseconds 200; if($right){[U]::mouse_event(8,0,0,0,0);[U]::mouse_event(16,0,0,0,0)}else{[U]::mouse_event(2,0,0,0,0);[U]::mouse_event(4,0,0,0,0)}; Start-Sleep -Milliseconds 300 }
 function Keys([byte[]]$k){ foreach($c in $k){[U]::keybd_event($c,0,0,0);Start-Sleep -Milliseconds 40}; [array]::Reverse($k); foreach($c in $k){[U]::keybd_event($c,0,2,0)}; Start-Sleep -Milliseconds 400 }
 function Send($s){ [System.Windows.Forms.SendKeys]::SendWait($s); Start-Sleep -Milliseconds 500 }
+
+function CloseWin($t){ foreach($l in [U]::Wins()){ $p=$l.Split('|'); if($p[1] -match $t){ [void][U]::PostMessage([IntPtr][long]$p[0],16,[IntPtr]::Zero,[IntPtr]::Zero) } }; Start-Sleep -Milliseconds 700 }
+function Tidy(){ foreach($l in [U]::Wins()){ $p=$l.Split('|'); if($p[2] -match 'OOBE' -or $p[1] -match 'wsl.exe|hosted-compute|Microsoft account'){ "hide $($p[1]) [$((Get-Process -Id ([U]::Pid([long]$p[0])) -ea 0).ProcessName)]"; [void][U]::ShowWindow([IntPtr][long]$p[0],0) } } }
+function Step($n,[scriptblock]$b){ "`n=== $n"; try{ & $b }catch{ "ERR $_" } }
